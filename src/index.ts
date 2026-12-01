@@ -1,7 +1,9 @@
 import { encolarNuevos } from './avisos';
+import { type Update, atenderUpdate } from './bot';
 import { leerMeta } from './db';
 import { despachar } from './deliver';
 import { type Env, isDryRun } from './env';
+import { igualSeguro } from './seguridad';
 import { sincronizar } from './sync';
 import { type Telegram, crearTelegram, crearTelegramSimulado } from './telegram';
 
@@ -41,9 +43,31 @@ export async function tareaDeliver(env: Env): Promise<Record<string, unknown>> {
   return resumen;
 }
 
+export const RUTA_WEBHOOK = '/telegram/webhook';
+
+/** Atiende una actualización de Telegram. Siempre responde 200 salvo que falle la validación. */
+export async function webhook(request: Request, env: Env): Promise<Response> {
+  const secreto = request.headers.get('X-Telegram-Bot-Api-Secret-Token') ?? '';
+  if (!igualSeguro(secreto, env.TELEGRAM_WEBHOOK_SECRET)) return new Response('No autorizado\n', { status: 401 });
+  let update: Update;
+  try {
+    update = (await request.json()) as Update;
+  } catch {
+    return new Response('Solicitud inválida\n', { status: 400 });
+  }
+  try {
+    await atenderUpdate(update, { db: env.DB, telegram: telegramPara(env) });
+  } catch (error) {
+    // Telegram reintenta si no recibe 200; se registra el error sin datos del chat.
+    console.error(JSON.stringify({ evento: 'webhook_error', error: error instanceof Error ? error.message : String(error) }));
+  }
+  return new Response('ok');
+}
+
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (request.method === 'POST' && url.pathname === RUTA_WEBHOOK) return webhook(request, env);
     if (request.method === 'GET' && url.pathname === '/') {
       return new Response('Concursos PY. Servicio independiente, no oficial.\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
