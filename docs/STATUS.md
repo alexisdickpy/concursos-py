@@ -6,10 +6,11 @@
 
 - F0-01 y F0-02 listas: base del proyecto y revisión automática (GitHub Actions y Dependabot).
 - F1-01 y F1-02 listas: lector del portal (`src/source.ts`), esquema D1 (`migrations/`) y sincronización (`src/sync.ts`) cada 30 minutos.
+- F2-01 lista: textos (`src/format.ts`), filtros (`src/match.ts`), cliente de Telegram, cola (`src/avisos.ts`, `src/deliver.ts`) y cron de despacho cada minuto.
 
 ## Siguiente
 
-F2-01 · Mensajes y cola de envíos (#5).
+F2-02 · Bot: comandos y filtros (#6).
 
 ## Issues
 
@@ -37,6 +38,7 @@ F2-01 · Mensajes y cola de envíos (#5).
 
 ## Registro
 
+- 01/12/2026 · F2-01 (#5): mensajes, cola de envíos con lotes de 25, `retry_after`, baja ante 403 y 5 intentos.
 - 01/12/2026 · F1-02 (#4): migración inicial y sincronización con pruebas sobre D1 en memoria.
 - 01/12/2026 · F1-01 (#3): lector y parser del portal con pruebas sobre el ejemplo real.
 - 01/12/2026 · F0-02 (#2): revisión automática con `npm run check` y Dependabot semanal.
