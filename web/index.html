@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concursos PY · Concursos públicos de Paraguay</title>
+  <meta name="description" content="Concursos públicos de ingreso a la función pública de Paraguay, con avisos en Telegram y datos abiertos. Servicio independiente, no oficial.">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al listado</a>
+  <header class="cabecera">
+    <div class="marca">
+      <img id="logo" alt="Logo de Paraguay Concursa" width="48" height="48" hidden>
+      <div>
+        <h1>Concursos PY</h1>
+        <p class="aviso">Servicio independiente, no oficial</p>
+      </div>
+    </div>
+    <p class="intro">Los concursos públicos de ingreso a la función pública de Paraguay, apenas se publican en <a href="https://paraguayconcursa.mef.gov.py" rel="noopener">Paraguay Concursa</a>.</p>
+    <nav class="acciones" aria-label="Formas de recibir avisos">
+      <a id="enlace-canal" class="boton" href="#" hidden>Canal de Telegram</a>
+      <a id="enlace-bot" class="boton secundario" href="#" hidden>Avisos personales en el bot</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section aria-labelledby="titulo-listado">
+      <h2 id="titulo-listado">Concursos</h2>
+      <form class="filtros" role="search" onsubmit="return false">
+        <label for="buscar">Buscar por cargo o institución</label>
+        <input id="buscar" type="search" autocomplete="off" placeholder="Por ejemplo, salud o analista">
+        <label for="etapa">Etapa</label>
+        <select id="etapa">
+          <option value="ps">En postulación</option>
+          <option value="ev">En evaluación</option>
+          <option value="fn">Finalizados</option>
+          <option value="">Todas</option>
+        </select>
+      </form>
+      <p id="estado" class="estado" role="status" aria-live="polite">Cargando concursos…</p>
+      <div class="tabla-contenedor">
+        <table id="tabla" hidden>
+          <caption class="oculto">Listado de concursos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cargo</th>
+              <th scope="col">Institución</th>
+              <th scope="col">Cierre de postulación</th>
+              <th scope="col">Estado</th>
+              <th scope="col"><span class="oculto">Enlace oficial</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">Datos abiertos</h2>
+      <p>Descargá el listado completo para analizarlo o reutilizarlo.</p>
+      <p id="descargas" hidden>
+        <a id="descarga-csv" class="boton secundario" href="#">Descargar CSV</a>
+        <a id="descarga-json" class="boton secundario" href="#">Descargar JSON</a>
+      </p>
+      <p>Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>. Al reutilizar los datos, citá como fuente a Paraguay Concursa, Ministerio de Economía y Finanzas.</p>
+    </section>
+
+    <section aria-labelledby="titulo-legal">
+      <h2 id="titulo-legal">Aviso legal y privacidad</h2>
+      <p>Concursos PY es un servicio independiente y no oficial. La información proviene del portal público Paraguay Concursa del Ministerio de Economía y Finanzas. Ante cualquier diferencia, vale lo publicado en el portal oficial. El nombre y el logo de Paraguay Concursa pertenecen a sus titulares y se usan solo para identificar la fuente.</p>
+      <p>Esta página no usa cookies ni rastreadores. El bot guarda solo el identificador de chat de Telegram, los filtros elegidos y los concursos seguidos. Con /baja se borra todo.</p>
+      <p>Código abierto en <a href="https://github.com/alexisdickpy/concursos-py" rel="noopener">GitHub</a> bajo licencia MIT.</p>
+    </section>
+  </main>
+</body>
+</html>

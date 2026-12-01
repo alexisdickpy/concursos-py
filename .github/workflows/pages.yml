@@ -1,0 +1,51 @@
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Verificar que Pages esté activo
+    runs-on: ubuntu-latest
+    outputs:
+      activo: ${{ steps.pages.outputs.activo }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "activo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages todavía no está activo. Ver docs/PENDIENTES.md."
+            echo "activo=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  publicar:
+    name: Publicar
+    needs: verificar
+    if: needs.verificar.outputs.activo == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: despliegue
+        uses: actions/deploy-pages@v5
