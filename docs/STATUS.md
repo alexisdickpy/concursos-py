@@ -11,10 +11,11 @@
 - F2-03 lista: prórrogas y cambios de estado se avisan solo a quien sigue el concurso; enlace profundo `t.me/<bot>?start=seguir_<id>`.
 - F2-04 lista: rutas `/admin/sync`, `/admin/deliver`, `/admin/webhook` y `/admin/publicar-abiertos` (`src/admin.ts`), con token y `DRY_RUN`.
 - F3-01 lista: API pública `/api/concursos.json`, `/api/concursos.csv` y `/api/estado` (`src/api.ts`).
+- F3-02 lista: web en `web/` (enlaces en `web/config.js`) y workflow `pages.yml`, que publica solo cuando Pages esté activo.
 
 ## Siguiente
 
-F3-02 · Web en GitHub Pages (#10).
+F3-03 · Documentación pública (#11).
 
 ## Issues
 
@@ -42,6 +43,7 @@ F3-02 · Web en GitHub Pages (#10).
 
 ## Registro
 
+- 01/12/2026 · F3-02 (#10): web sobria y accesible con buscador, tabla, descargas y aviso legal.
 - 01/12/2026 · F3-01 (#9): API de datos abiertos con CORS, caché de 5 minutos, fuente y licencia.
 - 01/12/2026 · F2-04 (#8): rutas de administración con token en tiempo constante.
 - 01/12/2026 · F2-03 (#7): avisos de cambios a seguidores y enlace profundo desde el canal.

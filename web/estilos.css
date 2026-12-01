@@ -1,0 +1,90 @@
+:root {
+  --fondo: #ffffff;
+  --texto: #1b1f23;
+  --suave: #57606a;
+  --borde: #d0d7de;
+  --acento: #0b4f9c;
+  --acento-texto: #ffffff;
+  --fila: #f6f8fa;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0d1117;
+    --texto: #e6edf3;
+    --suave: #9da7b3;
+    --borde: #30363d;
+    --acento: #4c9aff;
+    --acento-texto: #0d1117;
+    --fila: #161b22;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--acento); }
+a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: var(--fondo); padding: .5rem; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cabecera { border-bottom: 1px solid var(--borde); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.marca { display: flex; align-items: center; gap: .75rem; }
+.marca h1 { margin: 0; font-size: 1.75rem; }
+.aviso { margin: 0; color: var(--suave); font-size: .9rem; }
+.intro { max-width: 48rem; }
+
+.acciones, #descargas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boton {
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: .4rem;
+  background: var(--acento);
+  color: var(--acento-texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+.boton.secundario { background: transparent; color: var(--acento); border: 1px solid var(--acento); }
+
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+
+.filtros { display: grid; grid-template-columns: 1fr; gap: .25rem .75rem; margin-bottom: 1rem; }
+@media (min-width: 40rem) {
+  .filtros { grid-template-columns: 2fr 1fr; grid-auto-flow: column; grid-template-rows: auto auto; }
+}
+.filtros input, .filtros select {
+  width: 100%;
+  padding: .5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+}
+
+.estado { color: var(--suave); }
+
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+tbody tr:nth-child(even) { background: var(--fila); }
+.id { color: var(--suave); font-size: .85rem; display: block; }
+
+@media (max-width: 40rem) {
+  thead { position: absolute; left: -999px; }
+  table, tbody, tr, td { display: block; }
+  tr { padding: .5rem 0; border-bottom: 1px solid var(--borde); }
+  td { border: 0; padding: .15rem 0; }
+  td[data-etiqueta]::before { content: attr(data-etiqueta) " "; color: var(--suave); }
+}

@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D20 | Logo en la web | La web muestra `web/logo.png` si existe; si no, solo el nombre. El agente no descarga el logo del portal | El mantenedor decide qué archivo subir (D6) |
 | D19 | CSV | UTF-8 con BOM, separador coma, fin de línea CRLF; los textos que empiezan con `=`, `+`, `-` o `@` llevan un apóstrofo delante. Fuente y licencia van en la cabecera `Link` y en la web | Que se abra bien en planillas y no ejecute fórmulas |
 | D18 | Lanzamiento | `/admin/publicar-abiertos` se puede usar una vez; para repetir hace falta `?forzar=1`. `/admin/webhook` también carga la descripción del bot | Evitar publicar dos veces lo mismo en el canal por error |
 | D17 | Límites del bot | Hasta 15 filtros y 50 concursos seguidos por persona. Palabras de 2 a 40 caracteres. `/todos` borra los filtros | Mantener la base chica y el uso simple |
