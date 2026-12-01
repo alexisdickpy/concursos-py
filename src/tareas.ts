@@ -8,6 +8,9 @@ import type { Fetcher } from './source';
 import { sincronizar } from './sync';
 import { type Telegram, crearTelegram, crearTelegramSimulado } from './telegram';
 
+export const CRON_SYNC = '*/30 * * * *';
+export const CRON_DELIVER = '* * * * *';
+
 export function telegramPara(env: Env): Telegram {
   return isDryRun(env) ? crearTelegramSimulado() : crearTelegram(env.TELEGRAM_BOT_TOKEN);
 }

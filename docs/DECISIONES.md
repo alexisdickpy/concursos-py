@@ -6,6 +6,8 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D22 | Despliegue | Cloudflare Workers Builds conectado al repositorio aplica migraciones y despliega en cada cambio de `main` | El mantenedor no usa la terminal |
+| D21 | Administración | Flujo `Administrar` de GitHub Actions llama a las rutas `/admin/*` con el secreto `ADMIN_TOKEN` y la variable `WORKER_URL` | Acciones con un botón, sin terminal. El ID de la base D1 puede ir en `wrangler.jsonc`: no da acceso sin credenciales de la cuenta |
 | D20 | Logo en la web | La web muestra `web/logo.png` si existe; si no, solo el nombre. El agente no descarga el logo del portal | El mantenedor decide qué archivo subir (D6) |
 | D19 | CSV | UTF-8 con BOM, separador coma, fin de línea CRLF; los textos que empiezan con `=`, `+`, `-` o `@` llevan un apóstrofo delante. Fuente y licencia van en la cabecera `Link` y en la web | Que se abra bien en planillas y no ejecute fórmulas |
 | D18 | Lanzamiento | `/admin/publicar-abiertos` se puede usar una vez; para repetir hace falta `?forzar=1`. `/admin/webhook` también carga la descripción del bot | Evitar publicar dos veces lo mismo en el canal por error |
