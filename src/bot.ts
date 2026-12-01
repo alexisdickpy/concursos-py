@@ -58,8 +58,6 @@ export interface ContextoBot {
   readonly db: D1Database;
   readonly telegram: Telegram;
   readonly ahora?: Date;
-  /** Atención de enlaces profundos de /start (los agrega el seguimiento de concursos). */
-  readonly alIniciarCon?: (ctx: Conversacion, carga: string) => Promise<boolean>;
 }
 
 export interface Conversacion {
@@ -148,7 +146,7 @@ export async function atenderUpdate(update: Update, contexto: ContextoBot): Prom
 
   const mensaje = update.message;
   if (!mensaje || mensaje.chat.type !== 'private' || typeof mensaje.text !== 'string') return;
-  await atenderTexto(conversacion(contexto, mensaje.chat.id, ahora), mensaje.text, contexto);
+  await atenderTexto(conversacion(contexto, mensaje.chat.id, ahora), mensaje.text);
 }
 
 function conversacion(contexto: ContextoBot, chatId: number, ahora: string): Conversacion {
@@ -167,15 +165,14 @@ export function leerComando(texto: string): { comando: string; argumento: string
   return { comando: m[1].toLowerCase(), argumento: (m[2] ?? '').trim() };
 }
 
-async function atenderTexto(c: Conversacion, texto: string, contexto: ContextoBot): Promise<void> {
+async function atenderTexto(c: Conversacion, texto: string): Promise<void> {
   const leido = leerComando(texto);
   if (!leido) return c.responder(TEXTOS.noEntendi);
   const { comando, argumento } = leido;
 
   switch (comando) {
     case 'start':
-      if (argumento && contexto.alIniciarCon && (await contexto.alIniciarCon(c, argumento))) return;
-      return comandoStart(c);
+      return comandoStart(c, argumento);
     case 'palabra':
       return comandoPalabra(c, argumento);
     case 'institucion':
@@ -216,8 +213,20 @@ async function estaSuscripto(c: Conversacion): Promise<boolean> {
   return (await c.db.prepare('SELECT 1 AS si FROM suscriptores WHERE chat_id = ?').bind(c.chatId).first('si')) !== null;
 }
 
-async function comandoStart(c: Conversacion): Promise<void> {
+/** Enlace profundo desde el canal: `t.me/<bot>?start=seguir_<id>`. */
+const CARGA_SEGUIR = /^seguir_(\d{1,12})$/;
+
+async function comandoStart(c: Conversacion, carga: string): Promise<void> {
   const nuevo = await asegurarSuscriptor(c);
+  const seguir = CARGA_SEGUIR.exec(carga);
+  if (seguir?.[1]) {
+    const id = Number(seguir[1]);
+    const resultado = await seguirConcurso(c, id);
+    const titulo = await c.db.prepare('SELECT titulo FROM concursos WHERE id = ?').bind(id).first<string>('titulo');
+    const detalle = resultado === TEXTOS.seguir && titulo ? `\n\n<b>${escapar(titulo)}</b>\nID ${id}` : '';
+    const extra = nuevo ? '\n\nTambién te voy a avisar cada concurso nuevo. Con /ayuda ves cómo filtrar o pausar.' : '';
+    return c.responder(`${resultado}${detalle}${extra}`);
+  }
   if (nuevo) return c.responder(TEXTOS.bienvenida);
   await c.db.prepare('UPDATE suscriptores SET pausado = 0 WHERE chat_id = ?').bind(c.chatId).run();
   return c.responder(TEXTOS.yaSuscripto);
