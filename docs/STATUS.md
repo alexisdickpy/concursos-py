@@ -10,10 +10,11 @@
 - F2-02 lista: bot (`src/bot.ts`) con todos los comandos, filtros, seguimientos y webhook validado en `POST /telegram/webhook`.
 - F2-03 lista: prórrogas y cambios de estado se avisan solo a quien sigue el concurso; enlace profundo `t.me/<bot>?start=seguir_<id>`.
 - F2-04 lista: rutas `/admin/sync`, `/admin/deliver`, `/admin/webhook` y `/admin/publicar-abiertos` (`src/admin.ts`), con token y `DRY_RUN`.
+- F3-01 lista: API pública `/api/concursos.json`, `/api/concursos.csv` y `/api/estado` (`src/api.ts`).
 
 ## Siguiente
 
-F3-01 · API pública (#9).
+F3-02 · Web en GitHub Pages (#10).
 
 ## Issues
 
@@ -41,6 +42,7 @@ F3-01 · API pública (#9).
 
 ## Registro
 
+- 01/12/2026 · F3-01 (#9): API de datos abiertos con CORS, caché de 5 minutos, fuente y licencia.
 - 01/12/2026 · F2-04 (#8): rutas de administración con token en tiempo constante.
 - 01/12/2026 · F2-03 (#7): avisos de cambios a seguidores y enlace profundo desde el canal.
 - 01/12/2026 · F2-02 (#6): bot con comandos, búsqueda de institución con botones, seguimientos y `/baja`.
