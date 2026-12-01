@@ -2,6 +2,15 @@
 
 Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
+## 01/12/2026 · Desarrollo autónomo
+
+| # | Tema | Decisión | Motivo |
+|---|---|---|---|
+| D13 | Lecturas incompletas | Si una lectura trae un concurso sin fechas o sin estado, se conserva el dato anterior y no se avisa un cambio | Evitar avisos falsos por fallas momentáneas del portal |
+| D12 | Pruebas de D1 | Las pruebas usan una D1 mínima sobre `node:sqlite` en memoria (`test/helpers/d1.ts`) con las migraciones reales | Rápidas, sin red y sin binarios extra |
+| D11 | Esquema | `concursos` suma `etiqueta` (por ejemplo "Ad-Referéndum"); `filtros` suma `id` y `etiqueta` (el texto original para mostrar) | Mostrar los datos tal como los publica el portal y poder quitar filtros con un botón |
+| D10 | Ramas | Cada issue en `issue-<n>-<slug>`, PR con squash merge integrado por el agente al quedar en verde | Pedido del mantenedor (modo autónomo) |
+
 ## 01/12/2026 · Arranque
 
 | # | Tema | Decisión | Motivo |
