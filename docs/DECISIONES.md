@@ -1,0 +1,17 @@
+# Decisiones
+
+Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
+
+## 01/12/2026 · Arranque
+
+| # | Tema | Decisión | Motivo |
+|---|---|---|---|
+| D1 | Nombre | Concursos PY. Repositorio `concursos-py`. Bot sugerido `@ConcursosPYBot` (a confirmar disponibilidad) | Directo y con referencia a Paraguay |
+| D2 | Canales | Canal público con todos los concursos, grupo de conversación vinculado y bot con avisos personales | Aprovechar Telegram al máximo |
+| D3 | Perfil | Por defecto el bot envía todo. Filtros opcionales por palabra o institución (con búsqueda, sin listas largas) y seguimiento por concurso | Simple para la mayoría, útil para quien quiere filtrar |
+| D4 | Plataforma | Cloudflare Workers + D1 + Cron (plan gratuito). Web en GitHub Pages | Costo cero y bot que responde al instante |
+| D5 | Licencias | Código MIT; datos CC BY 4.0 citando a Paraguay Concursa (MEF) | Estándar de datos abiertos |
+| D6 | Logo | Se usa el logo de Paraguay Concursa, siempre con "Servicio independiente, no oficial" y enlace a la fuente | Decisión del mantenedor, por la función social del proyecto |
+| D7 | Autoría | Sin firma por ahora | Decisión del mantenedor |
+| D8 | Fuente | Ruta paginada JSON del portal, cada 30 minutos, con `User-Agent` del proyecto | Es la misma que usa el portal; no hay API documentada ni `robots.txt` |
+| D9 | Trabajo | Agentes en la nube en modo autónomo; solo se detienen en pasos con cuentas o secretos | Pedido del mantenedor |
