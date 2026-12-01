@@ -1,4 +1,5 @@
 import { RUTA_WEBHOOK, atenderAdmin } from './admin';
+import { atenderApi } from './api';
 import { type Update, atenderUpdate } from './bot';
 import type { Env } from './env';
 import { igualSeguro } from './seguridad';
@@ -32,6 +33,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === RUTA_WEBHOOK) return webhook(request, env);
     if (url.pathname.startsWith('/admin/')) return atenderAdmin(request, env);
+    if (url.pathname.startsWith('/api/')) return atenderApi(request, env.DB);
     if (request.method === 'GET' && url.pathname === '/') {
       return new Response('Concursos PY. Servicio independiente, no oficial.\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
