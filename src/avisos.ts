@@ -1,8 +1,9 @@
 /** Arma la cola de envíos a partir de lo que detectó la sincronización. */
 
-import { type ConcursoGuardado, ejecutarEnLotes } from './db';
-import { type Mensaje, mensajeConcurso } from './format';
+import { type ConcursoGuardado, ejecutarEnLotes, enGrupos, marcadores } from './db';
+import { type Mensaje, mensajeCambios, mensajeConcurso } from './format';
 import { type Filtro, type TipoFiltro, coincide } from './match';
+import type { Cambio } from './sync';
 
 export interface OpcionesAvisos {
   /** Usuario o ID del canal. Vacío desactiva los avisos al canal. */
@@ -75,4 +76,46 @@ async function suscriptoresActivos(db: D1Database): Promise<Suscriptor[]> {
     porChat.get(fila.chat_id)?.filtros.push({ tipo: fila.tipo, valor: fila.valor });
   }
   return [...porChat.values()];
+}
+
+/** Encola, a quien sigue cada concurso y no pausó los avisos, un mensaje con sus cambios. */
+export async function encolarCambios(
+  db: D1Database,
+  cambios: readonly Cambio[],
+  opciones: { readonly ahora?: Date } = {},
+): Promise<number> {
+  if (cambios.length === 0) return 0;
+  const ahora = (opciones.ahora ?? new Date()).toISOString();
+  const porConcurso = new Map<number, Cambio[]>();
+  for (const cambio of cambios) {
+    const lista = porConcurso.get(cambio.concurso.id) ?? [];
+    lista.push(cambio);
+    porConcurso.set(cambio.concurso.id, lista);
+  }
+
+  const ids = [...porConcurso.keys()];
+  const seguidores = new Map<number, number[]>();
+  for (const grupo of enGrupos(ids)) {
+    const filas = await db
+      .prepare(
+        `SELECT s.concurso_id, s.chat_id FROM seguimientos s JOIN suscriptores u USING (chat_id)
+         WHERE u.pausado = 0 AND s.concurso_id IN (${marcadores(grupo.length)})`,
+      )
+      .bind(...grupo)
+      .all<{ concurso_id: number; chat_id: number }>();
+    for (const fila of filas.results) {
+      seguidores.set(fila.concurso_id, [...(seguidores.get(fila.concurso_id) ?? []), fila.chat_id]);
+    }
+  }
+
+  const sentencias: D1PreparedStatement[] = [];
+  for (const [id, lista] of porConcurso) {
+    const chats = seguidores.get(id) ?? [];
+    const primero = lista[0];
+    if (chats.length === 0 || !primero) continue;
+    const mensaje = mensajeCambios(primero.concurso, lista);
+    for (const chatId of chats) sentencias.push(insertarEnvio(db, chatId, mensaje, id, ahora));
+  }
+  await ejecutarEnLotes(db, sentencias);
+  return sentencias.length;
 }

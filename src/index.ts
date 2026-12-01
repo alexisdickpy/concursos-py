@@ -1,9 +1,10 @@
-import { encolarNuevos } from './avisos';
+import { encolarCambios, encolarNuevos } from './avisos';
 import { type Update, atenderUpdate } from './bot';
 import { leerMeta } from './db';
 import { despachar } from './deliver';
 import { type Env, isDryRun } from './env';
 import { igualSeguro } from './seguridad';
+import type { Fetcher } from './source';
 import { sincronizar } from './sync';
 import { type Telegram, crearTelegram, crearTelegramSimulado } from './telegram';
 
@@ -14,12 +15,13 @@ export function telegramPara(env: Env): Telegram {
   return isDryRun(env) ? crearTelegramSimulado() : crearTelegram(env.TELEGRAM_BOT_TOKEN);
 }
 
-export async function tareaSync(env: Env): Promise<Record<string, unknown>> {
-  const resultado = await sincronizar(env.DB);
-  const encolados = await encolarNuevos(env.DB, resultado.nuevos, {
-    canal: env.TELEGRAM_CHANNEL,
-    botUsername: await leerMeta(env.DB, 'bot_username'),
-  });
+export async function tareaSync(env: Env, fetcher?: Fetcher): Promise<Record<string, unknown>> {
+  const resultado = await sincronizar(env.DB, fetcher ? { fetcher } : {});
+  const encolados =
+    (await encolarNuevos(env.DB, resultado.nuevos, {
+      canal: env.TELEGRAM_CHANNEL,
+      botUsername: await leerMeta(env.DB, 'bot_username'),
+    })) + (await encolarCambios(env.DB, resultado.cambios));
   const resumen = {
     evento: 'sync',
     inicial: resultado.inicial,
