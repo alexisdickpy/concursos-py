@@ -5,11 +5,11 @@
 ## Estado actual
 
 - F0-01 y F0-02 listas: base del proyecto y revisión automática (GitHub Actions y Dependabot).
-- F1-01 lista: `src/source.ts` lee y parsea el listado del portal.
+- F1-01 y F1-02 listas: lector del portal (`src/source.ts`), esquema D1 (`migrations/`) y sincronización (`src/sync.ts`) cada 30 minutos.
 
 ## Siguiente
 
-F1-02 · Base de datos y sincronización (#4).
+F2-01 · Mensajes y cola de envíos (#5).
 
 ## Issues
 
@@ -37,6 +37,7 @@ F1-02 · Base de datos y sincronización (#4).
 
 ## Registro
 
+- 01/12/2026 · F1-02 (#4): migración inicial y sincronización con pruebas sobre D1 en memoria.
 - 01/12/2026 · F1-01 (#3): lector y parser del portal con pruebas sobre el ejemplo real.
 - 01/12/2026 · F0-02 (#2): revisión automática con `npm run check` y Dependabot semanal.
 - 01/12/2026 · F0-01 (#1): base del proyecto.
