@@ -5,10 +5,11 @@
 ## Estado actual
 
 - F0-01 y F0-02 listas: base del proyecto y revisión automática (GitHub Actions y Dependabot).
+- F1-01 lista: `src/source.ts` lee y parsea el listado del portal.
 
 ## Siguiente
 
-F1-01 · Lector del portal (#3).
+F1-02 · Base de datos y sincronización (#4).
 
 ## Issues
 
@@ -32,10 +33,11 @@ F1-01 · Lector del portal (#3).
 
 ## Pendientes detectados
 
-- (vacío)
+- El entorno de los agentes en la nube no tiene salida al portal (el proxy lo bloquea). La prueba contra el portal real queda para F4-01 o para el mantenedor.
 
 ## Registro
 
+- 01/12/2026 · F1-01 (#3): lector y parser del portal con pruebas sobre el ejemplo real.
 - 01/12/2026 · F0-02 (#2): revisión automática con `npm run check` y Dependabot semanal.
 - 01/12/2026 · F0-01 (#1): base del proyecto.
 - 01/12/2026 · Issues #1 a #15 creadas desde `docs/ROADMAP.md`.
