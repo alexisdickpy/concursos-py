@@ -1,17 +1,49 @@
 import { describe, expect, it } from 'vitest';
 import { isDryRun } from '../src/env';
-import worker from '../src/index';
+import worker, { RUTA_WEBHOOK } from '../src/index';
+import { crearEnv } from './helpers/env';
+
+function pedidoWebhook(secreto: string, cuerpo: unknown): Request {
+  return new Request(`https://ejemplo.test${RUTA_WEBHOOK}`, {
+    method: 'POST',
+    headers: { 'X-Telegram-Bot-Api-Secret-Token': secreto, 'Content-Type': 'application/json' },
+    body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo),
+  });
+}
 
 describe('worker', () => {
   it('responde en la raíz', async () => {
-    const response = await worker.fetch(new Request('https://ejemplo.test/'));
+    const { env } = crearEnv();
+    const response = await worker.fetch(new Request('https://ejemplo.test/'), env);
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('Servicio independiente');
   });
 
   it('devuelve 404 en rutas desconocidas', async () => {
-    const response = await worker.fetch(new Request('https://ejemplo.test/nada'));
+    const { env } = crearEnv();
+    const response = await worker.fetch(new Request('https://ejemplo.test/nada'), env);
     expect(response.status).toBe(404);
+  });
+});
+
+describe('webhook de Telegram', () => {
+  it('rechaza pedidos sin el secreto correcto', async () => {
+    const { env } = crearEnv();
+    expect((await worker.fetch(pedidoWebhook('otro', {}), env)).status).toBe(401);
+    expect((await worker.fetch(pedidoWebhook('', {}), env)).status).toBe(401);
+  });
+
+  it('rechaza cuerpos que no son JSON', async () => {
+    const { env } = crearEnv();
+    expect((await worker.fetch(pedidoWebhook(env.TELEGRAM_WEBHOOK_SECRET, 'no-json'), env)).status).toBe(400);
+  });
+
+  it('atiende una actualización válida', async () => {
+    const { env, d1 } = crearEnv();
+    const update = { update_id: 1, message: { message_id: 1, chat: { id: 55, type: 'private' }, text: '/start' } };
+    const response = await worker.fetch(pedidoWebhook(env.TELEGRAM_WEBHOOK_SECRET, update), env);
+    expect(response.status).toBe(200);
+    expect(d1.filas('SELECT chat_id FROM suscriptores')).toEqual([{ chat_id: 55 }]);
   });
 });
 
