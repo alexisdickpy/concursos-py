@@ -4,12 +4,31 @@
 
 ## Estado actual
 
-- Sin código todavía. Documentación inicial lista.
-- Issues de GitHub sin crear: la primera sesión las crea desde `docs/ROADMAP.md`.
+- F0-01 lista: TypeScript estricto, Wrangler, Vitest y `npm run check`.
 
 ## Siguiente
 
-Crear las issues y tomar F0-01 en modo autónomo (ver `docs/PROMPTS.md`).
+F0-02 · Revisión automática (#2).
+
+## Issues
+
+| Código | Issue | Etiquetas |
+|---|---|---|
+| F0-01 · Proyecto y herramientas | #1 | fase-0 |
+| F0-02 · Revisión automática | #2 | fase-0 |
+| F1-01 · Lector del portal | #3 | fase-1 |
+| F1-02 · Base de datos y sincronización | #4 | fase-1 |
+| F2-01 · Mensajes y cola de envíos | #5 | fase-2 |
+| F2-02 · Bot: comandos y filtros | #6 | fase-2 |
+| F2-03 · Seguimiento de cambios | #7 | fase-2 |
+| F2-04 · Rutas de administración | #8 | fase-2 |
+| F3-01 · API pública | #9 | fase-3 |
+| F3-02 · Web en GitHub Pages | #10 | fase-3 |
+| F3-03 · Documentación pública | #11 | fase-3 |
+| F4-01 · Guía de despliegue y verificación | #12 | fase-4 |
+| F4-02 · Telegram | #13 | fase-4, mantenedor |
+| F4-03 · Cloudflare | #14 | fase-4, mantenedor |
+| F4-04 · GitHub Pages y lanzamiento | #15 | fase-4, mantenedor |
 
 ## Pendientes detectados
 
@@ -17,4 +36,6 @@ Crear las issues y tomar F0-01 en modo autónomo (ver `docs/PROMPTS.md`).
 
 ## Registro
 
+- 01/12/2026 · F0-01 (#1): base del proyecto.
+- 01/12/2026 · Issues #1 a #15 creadas desde `docs/ROADMAP.md`.
 - 01/12/2026 · Documentación inicial (PRD, arquitectura con el relevamiento del portal, roadmap, decisiones).

@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "concursos-py",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "triggers": {
+    // Lectura del portal cada 30 minutos y despacho de la cola cada minuto.
+    "crons": ["*/30 * * * *", "* * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "concursos-py",
+      // Marcador: reemplazar por el ID que devuelve `wrangler d1 create concursos-py`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Usuario del canal público, por ejemplo "@ConcursosPY". Vacío desactiva los avisos al canal.
+    "TELEGRAM_CHANNEL": "",
+    "DRY_RUN": "false"
+  }
+}
