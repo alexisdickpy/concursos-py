@@ -54,3 +54,11 @@ describe('isDryRun', () => {
     expect(isDryRun({ DRY_RUN: '' })).toBe(false);
   });
 });
+
+describe('enrutamiento', () => {
+  it('deriva /admin/* a las rutas de administración', async () => {
+    const { env } = crearEnv();
+    const response = await worker.fetch(new Request('https://ejemplo.test/admin/sync', { method: 'POST' }), env);
+    expect(response.status).toBe(401);
+  });
+});
