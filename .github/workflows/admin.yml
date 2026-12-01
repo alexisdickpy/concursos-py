@@ -1,0 +1,43 @@
+name: Administrar
+
+# Ejecuta una ruta de administración del Worker con un botón, sin usar la terminal.
+# Requiere el secreto ADMIN_TOKEN y la variable WORKER_URL del repositorio (ver docs/PENDIENTES.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: Acción
+        required: true
+        type: choice
+        options:
+          - sync
+          - deliver
+          - webhook
+          - publicar-abiertos
+
+permissions:
+  contents: read
+
+jobs:
+  ejecutar:
+    name: Ejecutar acción
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar al Worker
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          WORKER_URL: ${{ vars.WORKER_URL }}
+          ACCION: ${{ inputs.accion }}
+        run: |
+          if [ -z "$ADMIN_TOKEN" ] || [ -z "$WORKER_URL" ]; then
+            echo "::error::Faltan el secreto ADMIN_TOKEN o la variable WORKER_URL. Ver docs/PENDIENTES.md."
+            exit 1
+          fi
+          respuesta=$(curl -sS -w '\n%{http_code}' -X POST \
+            -H "Authorization: Bearer ${ADMIN_TOKEN}" "${WORKER_URL%/}/admin/${ACCION}")
+          codigo=$(echo "$respuesta" | tail -n1)
+          echo "$respuesta" | sed '$d'
+          echo "Código HTTP ${codigo}"
+          [ "$codigo" -lt 300 ]

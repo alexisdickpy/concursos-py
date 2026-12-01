@@ -13,10 +13,12 @@
 - F3-01 lista: API pública `/api/concursos.json`, `/api/concursos.csv` y `/api/estado` (`src/api.ts`).
 - F3-02 lista: web en `web/` (enlaces en `web/config.js`) y workflow `pages.yml`, que publica solo cuando Pages esté activo.
 - F3-03 lista: README final, `SECURITY.md` y `docs/PRIVACIDAD.md`.
+- F4-01 lista: guía en `docs/PENDIENTES.md`, flujo `Administrar` en Actions y prueba local con `wrangler dev` y `DRY_RUN`. Corregido `src/index.ts`, que exportaba constantes que Cloudflare rechaza.
+- Todo lo autónomo está terminado. Faltan #13, #14 y #15, que requieren las cuentas del mantenedor.
 
 ## Siguiente
 
-F4-01 · Guía de despliegue y verificación (#12).
+Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los enlaces finales, actualizar README y `web/config.js`.
 
 ## Issues
 
@@ -40,10 +42,11 @@ F4-01 · Guía de despliegue y verificación (#12).
 
 ## Pendientes detectados
 
-- El entorno de los agentes en la nube no tiene salida al portal (el proxy lo bloquea). La prueba contra el portal real queda para F4-01 o para el mantenedor.
+- El entorno de los agentes en la nube no tiene salida al portal (el proxy lo bloquea). La primera lectura real se verifica en el paso 2.9 de `docs/PENDIENTES.md`. Falta medir el CPU real en los logs de Cloudflare (ARQUITECTURA §5).
 
 ## Registro
 
+- 01/12/2026 · F4-01 (#12): guía de despliegue, flujo Administrar y prueba local.
 - 01/12/2026 · F3-03 (#11): documentación pública.
 - 01/12/2026 · F3-02 (#10): web sobria y accesible con buscador, tabla, descargas y aviso legal.
 - 01/12/2026 · F3-01 (#9): API de datos abiertos con CORS, caché de 5 minutos, fuente y licencia.

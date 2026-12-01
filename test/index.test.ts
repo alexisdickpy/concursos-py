@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isDryRun } from '../src/env';
-import worker, { RUTA_WEBHOOK } from '../src/index';
+import worker from '../src/index';
+import { RUTA_WEBHOOK } from '../src/webhook';
 import { crearEnv } from './helpers/env';
 
 function pedidoWebhook(secreto: string, cuerpo: unknown): Request {
@@ -60,5 +61,19 @@ describe('enrutamiento', () => {
     const { env } = crearEnv();
     const response = await worker.fetch(new Request('https://ejemplo.test/admin/sync', { method: 'POST' }), env);
     expect(response.status).toBe(401);
+  });
+});
+
+describe('punto de entrada', () => {
+  it('solo exporta el manejador por defecto (Cloudflare toma las demás exportaciones como entradas)', async () => {
+    const modulo = await import('../src/index');
+    expect(Object.keys(modulo)).toEqual(['default']);
+  });
+
+  it('el cron de despacho no envía nada en modo de prueba', async () => {
+    const { env, d1 } = crearEnv();
+    await env.DB.prepare("INSERT INTO envios (chat_id, texto, created_at) VALUES ('1', 'hola', 'x')").run();
+    await worker.scheduled({ cron: '* * * * *', scheduledTime: 0, noRetry() {} } as ScheduledController, env);
+    expect(d1.filas('SELECT COUNT(*) AS n FROM envios')).toEqual([{ n: 1 }]);
   });
 });
