@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D18 | Lanzamiento | `/admin/publicar-abiertos` se puede usar una vez; para repetir hace falta `?forzar=1`. `/admin/webhook` también carga la descripción del bot | Evitar publicar dos veces lo mismo en el canal por error |
 | D17 | Límites del bot | Hasta 15 filtros y 50 concursos seguidos por persona. Palabras de 2 a 40 caracteres. `/todos` borra los filtros | Mantener la base chica y el uso simple |
 | D16 | Botones de institución | El botón lleva una clave corta (hash del nombre normalizado) porque Telegram limita los datos a 64 bytes | Los nombres de instituciones son largos |
 | D15 | Ritmo de envíos | Por minuto, hasta 25 mensajes, como máximo 15 al canal y 5 por chat privado | Telegram admite unos 20 mensajes por minuto en un canal y castiga ráfagas a un mismo chat |

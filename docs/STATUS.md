@@ -9,10 +9,11 @@
 - F2-01 lista: textos (`src/format.ts`), filtros (`src/match.ts`), cliente de Telegram, cola (`src/avisos.ts`, `src/deliver.ts`) y cron de despacho cada minuto.
 - F2-02 lista: bot (`src/bot.ts`) con todos los comandos, filtros, seguimientos y webhook validado en `POST /telegram/webhook`.
 - F2-03 lista: prórrogas y cambios de estado se avisan solo a quien sigue el concurso; enlace profundo `t.me/<bot>?start=seguir_<id>`.
+- F2-04 lista: rutas `/admin/sync`, `/admin/deliver`, `/admin/webhook` y `/admin/publicar-abiertos` (`src/admin.ts`), con token y `DRY_RUN`.
 
 ## Siguiente
 
-F2-04 · Rutas de administración (#8).
+F3-01 · API pública (#9).
 
 ## Issues
 
@@ -40,6 +41,7 @@ F2-04 · Rutas de administración (#8).
 
 ## Registro
 
+- 01/12/2026 · F2-04 (#8): rutas de administración con token en tiempo constante.
 - 01/12/2026 · F2-03 (#7): avisos de cambios a seguidores y enlace profundo desde el canal.
 - 01/12/2026 · F2-02 (#6): bot con comandos, búsqueda de institución con botones, seguimientos y `/baja`.
 - 01/12/2026 · F2-01 (#5): mensajes, cola de envíos con lotes de 25, `retry_after`, baja ante 403 y 5 intentos.

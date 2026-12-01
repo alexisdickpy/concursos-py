@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { encolarCambios } from '../src/avisos';
 import { atenderUpdate } from '../src/bot';
-import { tareaSync } from '../src/index';
+import { tareaSync } from '../src/tareas';
 import type { Cambio } from '../src/sync';
 import { crearBase } from './helpers/d1';
 import { concurso, guardarConcursos, suscribir } from './helpers/datos';
