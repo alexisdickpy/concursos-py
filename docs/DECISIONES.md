@@ -6,6 +6,8 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D15 | Ritmo de envíos | Por minuto, hasta 25 mensajes, como máximo 15 al canal y 5 por chat privado | Telegram admite unos 20 mensajes por minuto en un canal y castiga ráfagas a un mismo chat |
+| D14 | Modo de prueba | Con `DRY_RUN=true` el bot no envía nada y la cola no se toca (solo se registra cuántos mensajes saldrían) | Probar sin perder mensajes reales |
 | D13 | Lecturas incompletas | Si una lectura trae un concurso sin fechas o sin estado, se conserva el dato anterior y no se avisa un cambio | Evitar avisos falsos por fallas momentáneas del portal |
 | D12 | Pruebas de D1 | Las pruebas usan una D1 mínima sobre `node:sqlite` en memoria (`test/helpers/d1.ts`) con las migraciones reales | Rápidas, sin red y sin binarios extra |
 | D11 | Esquema | `concursos` suma `etiqueta` (por ejemplo "Ad-Referéndum"); `filtros` suma `id` y `etiqueta` (el texto original para mostrar) | Mostrar los datos tal como los publica el portal y poder quitar filtros con un botón |

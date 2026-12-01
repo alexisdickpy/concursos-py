@@ -1,0 +1,78 @@
+/** Arma la cola de envíos a partir de lo que detectó la sincronización. */
+
+import { type ConcursoGuardado, ejecutarEnLotes } from './db';
+import { type Mensaje, mensajeConcurso } from './format';
+import { type Filtro, type TipoFiltro, coincide } from './match';
+
+export interface OpcionesAvisos {
+  /** Usuario o ID del canal. Vacío desactiva los avisos al canal. */
+  readonly canal: string;
+  readonly botUsername: string | null;
+  readonly ahora?: Date;
+}
+
+interface Suscriptor {
+  readonly chatId: number;
+  readonly filtros: Filtro[];
+}
+
+export function insertarEnvio(
+  db: D1Database,
+  chatId: string | number,
+  mensaje: Mensaje,
+  concursoId: number | null,
+  ahora: string,
+): D1PreparedStatement {
+  return db
+    .prepare('INSERT INTO envios (chat_id, texto, concurso_id, botones, created_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(
+      String(chatId),
+      mensaje.texto,
+      concursoId,
+      mensaje.botones ? JSON.stringify(mensaje.botones) : null,
+      ahora,
+    );
+}
+
+/** Encola cada concurso nuevo al canal y a cada suscriptor activo cuyos filtros coincidan. */
+export async function encolarNuevos(
+  db: D1Database,
+  nuevos: readonly ConcursoGuardado[],
+  opciones: OpcionesAvisos,
+): Promise<number> {
+  if (nuevos.length === 0) return 0;
+  const ahora = (opciones.ahora ?? new Date()).toISOString();
+  const canal = opciones.canal.trim();
+  const suscriptores = await suscriptoresActivos(db);
+  const sentencias: D1PreparedStatement[] = [];
+
+  for (const concurso of nuevos) {
+    if (canal) {
+      sentencias.push(insertarEnvio(db, canal, mensajeConcurso(concurso, 'canal', opciones.botUsername), concurso.id, ahora));
+    }
+    const privado = mensajeConcurso(concurso, 'privado', opciones.botUsername);
+    for (const s of suscriptores) {
+      if (s.filtros.length === 0 || coincide(s.filtros, concurso)) {
+        sentencias.push(insertarEnvio(db, s.chatId, privado, concurso.id, ahora));
+      }
+    }
+  }
+
+  await ejecutarEnLotes(db, sentencias);
+  return sentencias.length;
+}
+
+async function suscriptoresActivos(db: D1Database): Promise<Suscriptor[]> {
+  const [suscriptores, filtros] = await db.batch<Record<string, unknown>>([
+    db.prepare('SELECT chat_id, modo FROM suscriptores WHERE pausado = 0'),
+    db.prepare('SELECT f.chat_id, f.tipo, f.valor FROM filtros f JOIN suscriptores s USING (chat_id) WHERE s.pausado = 0'),
+  ]);
+  const porChat = new Map<number, Suscriptor>();
+  for (const fila of (suscriptores?.results ?? []) as { chat_id: number; modo: string }[]) {
+    porChat.set(fila.chat_id, { chatId: fila.chat_id, filtros: [] });
+  }
+  for (const fila of (filtros?.results ?? []) as { chat_id: number; tipo: TipoFiltro; valor: string }[]) {
+    porChat.get(fila.chat_id)?.filtros.push({ tipo: fila.tipo, valor: fila.valor });
+  }
+  return [...porChat.values()];
+}
