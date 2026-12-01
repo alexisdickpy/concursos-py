@@ -4,11 +4,11 @@
 
 ## Estado actual
 
-- F0-01 lista: TypeScript estricto, Wrangler, Vitest y `npm run check`.
+- F0-01 y F0-02 listas: base del proyecto y revisión automática (GitHub Actions y Dependabot).
 
 ## Siguiente
 
-F0-02 · Revisión automática (#2).
+F1-01 · Lector del portal (#3).
 
 ## Issues
 
@@ -36,6 +36,7 @@ F0-02 · Revisión automática (#2).
 
 ## Registro
 
+- 01/12/2026 · F0-02 (#2): revisión automática con `npm run check` y Dependabot semanal.
 - 01/12/2026 · F0-01 (#1): base del proyecto.
 - 01/12/2026 · Issues #1 a #15 creadas desde `docs/ROADMAP.md`.
 - 01/12/2026 · Documentación inicial (PRD, arquitectura con el relevamiento del portal, roadmap, decisiones).
