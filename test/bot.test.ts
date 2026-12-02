@@ -267,6 +267,7 @@ describe('textos informativos', () => {
     await enviar(texto('/ayuda'));
     expect(ultimo()).toContain('Seguir este concurso');
     expect(ultimo()).not.toContain('/instituciones');
+    expect(ultimo()).toContain('Servicio independiente, no oficial.');
     expect(textos(ultimosBotones())).toEqual(['Privacidad', 'Borrar mis datos']);
     await enviar(boton('privacidad'));
     expect(ultimo()).toContain('No guardo tu nombre');

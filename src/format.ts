@@ -3,7 +3,7 @@
 import type { ConcursoGuardado } from './db';
 import { PORTAL_URL, type Concurso } from './source';
 import type { Cambio } from './sync';
-import { TEXTOS } from './textos';
+import { TEXTOS, rellenar } from './textos';
 
 export interface Boton {
   readonly text: string;
@@ -39,7 +39,7 @@ export function fechaLegible(iso: string | null): string {
 }
 
 export function lineaFuente(url: string = PORTAL_URL): string {
-  return `Fuente <a href="${escapar(url)}">Paraguay Concursa</a> (MEF). ${AVISO_INDEPENDENCIA}`;
+  return rellenar(TEXTOS.fuenteAviso, { url: escapar(url) });
 }
 
 export function enlaceSeguir(botUsername: string, id: number): string {

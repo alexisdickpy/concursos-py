@@ -43,7 +43,7 @@ No programa. Castellano simple, frases cortas, sin jerga. Cuando tenga que hacer
 - Respetar los límites del plan gratuito (ver `docs/ARQUITECTURA.md` §Límites).
 - Datos personales mínimos: solo el `chat_id` de Telegram, filtros y seguimientos. `/baja` borra todo. Nunca registrar `chat_id` ni mensajes en los logs.
 - Todo texto visible en español de Paraguay, claro y con voseo. Sin guiones largos ni dos puntos innecesarios.
-- Cada aviso cita la fuente oficial y aclara que el servicio es independiente.
+- Cada aviso cita la fuente oficial. La aclaración de servicio independiente va en la ayuda del bot, la web y la API (D27).
 
 ## Comandos (los crea la issue F0-01)
 

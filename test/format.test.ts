@@ -26,7 +26,8 @@ describe('mensajeConcurso', () => {
     expect(texto).toContain('Postulación del 01/12/2026 08:00 al 07/12/2026 16:00');
     expect(texto).toContain('Estado En Postulación · Ad-Referéndum');
     expect(texto).toContain('ID 42');
-    expect(texto).toContain('Paraguay Concursa</a> (MEF). Servicio independiente, no oficial.');
+    expect(texto).toContain(`Fuente <a href="${c.url}">Paraguay Concursa</a> (MEF).`);
+    expect(texto).not.toContain('Servicio independiente');
   });
 
   it('en el canal enlaza al bot para seguir el concurso', () => {

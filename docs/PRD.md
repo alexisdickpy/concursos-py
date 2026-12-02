@@ -12,7 +12,7 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
 
 ### 2.1 Canal de Telegram (público)
 - Publica cada concurso nuevo en etapa de postulación, del más viejo al más nuevo.
-- Cada mensaje lleva: cargo, institución, tipo de concurso, vacancias, fechas de postulación, estado, ID, fuente y aviso "Servicio independiente, no oficial".
+- Cada mensaje lleva: cargo, institución, tipo de concurso, vacancias, fechas de postulación, estado, ID y fuente (ver D27).
 - Botones "Ver en Paraguay Concursa" y "Seguir en el bot" (enlace profundo al bot que activa el seguimiento de ese concurso).
 - El canal tiene un grupo de conversación vinculado (función nativa de Telegram) para comentar cada aviso. El bot no modera ni responde en grupos.
 
