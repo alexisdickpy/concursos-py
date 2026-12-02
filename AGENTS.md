@@ -35,7 +35,7 @@ El agente trabaja solo, sin esperar aprobaciones, hasta dejar terminado todo lo 
 
 ## Cómo hablarle al mantenedor
 
-No programa. Castellano simple, frases cortas, sin jerga. Cuando tenga que hacer algo en un panel, guialo paso a paso, uno por acción, y esperá su confirmación. Respuestas cortas.
+Castellano simple, frases cortas, sin jerga técnica. Cuando tenga que hacer algo en un panel, guialo paso a paso, uno por acción, y esperá su confirmación. Respuestas cortas.
 
 ## Principios técnicos
 

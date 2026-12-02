@@ -46,6 +46,7 @@ Nada pendiente. Mejoras nuevas, solo a pedido del mantenedor.
 
 ## Registro
 
+- 02/12/2026 · Revisión de la imagen pública: documentos al día, licencia de los datos aclarada (D35), Encuadramiento sin cambios (D34) y ramas viejas borradas.
 - 02/12/2026 · Avisos con etiquetas y bloques (D33).
 - 02/12/2026 · Lanzamiento: canal estrenado con los concursos abiertos y enlaces en el README.
 - 02/12/2026 · Sin logo por ahora (D32). Falta: estrenar el canal y compartir los enlaces.

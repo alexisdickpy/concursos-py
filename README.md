@@ -90,7 +90,7 @@ Hace falta una cuenta de Cloudflare (plan gratuito) y un bot de Telegram creado 
    curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://<worker>/admin/sync
    ```
 7. Opcional: `POST /admin/publicar-abiertos` publica en el canal los concursos abiertos (una sola vez).
-8. Para la web, activar GitHub Pages con origen "GitHub Actions" y completar `web/config.js`. Textos y logo en `web/contenido.json`, editables con Pages CMS (`docs/CAMBIAR-WEB.md`).
+8. Para la web, activar GitHub Pages con origen "GitHub Actions" y completar `web/config.js`. Textos y logo (opcional) en `web/contenido.json`, editables con Pages CMS (`docs/CAMBIAR-WEB.md`).
 
 La guía paso a paso del despliegue de este proyecto está en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
 
@@ -105,5 +105,5 @@ Para reportar una vulnerabilidad, ver [`SECURITY.md`](SECURITY.md).
 ## Licencias
 
 - Código: [MIT](LICENSE).
-- Datos publicados por este proyecto: [CC BY 4.0](LICENSE-DATOS.md), citando como fuente a Paraguay Concursa (Ministerio de Economía y Finanzas).
-- El nombre y el logo de Paraguay Concursa pertenecen a sus titulares y se usan solo para identificar la fuente.
+- Datos: son información pública del Ministerio de Economía y Finanzas, publicada en Paraguay Concursa. La recopilación y el formato de este proyecto se ofrecen bajo [CC BY 4.0](LICENSE-DATOS.md), citando esa fuente.
+- El nombre Paraguay Concursa pertenece a sus titulares y se usa solo para identificar la fuente.
