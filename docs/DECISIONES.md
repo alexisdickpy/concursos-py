@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D32 | Logo | Por ahora sin logo: la web muestra solo el nombre. Si más adelante se suma uno, se sube desde Pages CMS. Reemplaza a D6 | Decisión del mantenedor (02/12/2026) |
 | D31 | Textos del bot en Pages CMS | Los textos del bot pasan de `src/textos.ts` a `src/textos.json`, editables con Pages CMS. Antes de cada publicación, `wrangler` corre `scripts/validar-textos.mjs` y, si hay un texto vacío, una etiqueta sin cerrar o un campo de más o de menos, no publica. Completa a D26 | Pedido del mantenedor: editar todo el bot sin código. Pages CMS guarda directo en `main`, sin pasar por la revisión de GitHub |
 | D30 | Listado por páginas | La web muestra 20 concursos por página, con botones Anterior, números y Siguiente. Buscar o cambiar la etapa vuelve a la página 1. La cantidad se cambia en `web/contenido.json` | Pedido del mantenedor: la lista larga cansa |
 | D29 | Edición de la web | Textos y logo de la web en `web/contenido.json`, editables con Pages CMS (`.pages.yml`, guía en `docs/CAMBIAR-WEB.md`). Los enlaces se escriben `[texto](https://...)` y se arman sin interpretar HTML. Reemplaza a D20 | Pedido del mantenedor: editar la web sin código |
