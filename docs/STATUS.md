@@ -46,6 +46,7 @@ Nada pendiente. Mejoras nuevas, solo a pedido del mantenedor.
 
 ## Registro
 
+- 02/12/2026 · Avisos con etiquetas y bloques (D33).
 - 02/12/2026 · Lanzamiento: canal estrenado con los concursos abiertos y enlaces en el README.
 - 02/12/2026 · Sin logo por ahora (D32). Falta: estrenar el canal y compartir los enlaces.
 - 02/12/2026 · Textos del bot editables con Pages CMS, con revisión antes de publicar (D31).
