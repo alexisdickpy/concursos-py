@@ -31,7 +31,7 @@ export const TEXTOS = {
 
   // ─── Descripción del bot (cuadro "¿Qué puede hacer este bot?") ───
   // Sin formato. La dirección escrita completa se vuelve un enlace.
-  descripcion: `Te aviso cada concurso público nuevo publicado en Paraguay Concursa (https://paraguayconcursa.mef.gov.py), con la opción de elegir instituciones. Servicio independiente, no oficial.`,
+  descripcion: `Te aviso cada concurso público nuevo publicado en Paraguay Concursa (https://paraguayconcursa.mef.gov.py), con la opción de elegir instituciones.`,
   descripcionCorta: `Avisos de concursos públicos de Paraguay.`,
 
   // ─── Bienvenida (primer /start) ───
@@ -82,9 +82,7 @@ Elegí abajo qué avisos querés recibir. Podés cambiarlo cuando quieras desde 
   ayuda: `<b>Concursos PY</b>
 Te aviso los concursos públicos nuevos de <a href="https://paraguayconcursa.mef.gov.py">Paraguay Concursa</a>.
 
-En cada aviso podés tocar <b>Seguir este concurso</b> para enterarte de prórrogas y cambios de estado.
-
-Servicio independiente, no oficial.`,
+En cada aviso podés tocar <b>Seguir este concurso</b> para enterarte de prórrogas y cambios de estado.`,
   botonPrivacidad: `Privacidad`,
   botonBorrarDatos: `Borrar mis datos`,
 
