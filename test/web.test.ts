@@ -23,7 +23,23 @@ describe('web', () => {
 
   it('concentra los enlaces configurables en config.js', () => {
     const config = leer('config.js');
-    for (const clave of ['api:', 'canal:', 'bot:', 'logo:']) expect(config).toContain(clave);
+    for (const clave of ['api:', 'canal:', 'bot:']) expect(config).toContain(clave);
+  });
+
+  it('tiene en contenido.json cada texto editable de la página', () => {
+    const contenido = JSON.parse(leer('contenido.json')) as Record<string, unknown>;
+    const claves = [...html.matchAll(/data-(?:texto|parrafos)="([a-z_]+)"/g)].map((m) => m[1]);
+    expect(claves.length).toBeGreaterThan(5);
+    for (const clave of claves) expect(contenido).toHaveProperty(clave as string);
+    expect(JSON.stringify(contenido)).toContain('independiente');
+    expect(JSON.stringify(contenido)).toContain('https://paraguayconcursa.mef.gov.py');
+  });
+
+  it('la configuración de Pages CMS apunta a contenido.json con todos sus campos', () => {
+    const cms = readFileSync(fileURLToPath(new URL('../.pages.yml', import.meta.url)), 'utf8');
+    expect(cms).toContain('path: web/contenido.json');
+    const contenido = JSON.parse(leer('contenido.json')) as Record<string, unknown>;
+    for (const clave of Object.keys(contenido)) expect(cms).toMatch(new RegExp(`name: ${clave}\\b`));
   });
 
   it('no inserta HTML con datos externos', () => {

@@ -1,0 +1,20 @@
+{
+  "titulo": "Concursos PY",
+  "subtitulo": "Servicio independiente, no oficial",
+  "presentacion": "Los concursos públicos de ingreso a la función pública de Paraguay, apenas se publican en [Paraguay Concursa](https://paraguayconcursa.mef.gov.py).",
+  "boton_canal": "Canal de Telegram",
+  "boton_bot": "Avisos personales en el bot",
+  "titulo_listado": "Concursos",
+  "por_pagina": 20,
+  "titulo_datos": "Datos abiertos",
+  "datos_intro": "Descargá el listado completo para analizarlo o reutilizarlo.",
+  "datos_licencia": "Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Al reutilizar los datos, citá como fuente a Paraguay Concursa, Ministerio de Economía y Finanzas.",
+  "titulo_legal": "Aviso legal y privacidad",
+  "aviso_legal": [
+    "Concursos PY es un servicio independiente y no oficial. La información proviene del portal público Paraguay Concursa del Ministerio de Economía y Finanzas. Ante cualquier diferencia, vale lo publicado en el portal oficial. El nombre y el logo de Paraguay Concursa pertenecen a sus titulares y se usan solo para identificar la fuente.",
+    "Esta página no usa cookies ni rastreadores. El bot guarda solo el identificador de chat de Telegram, las instituciones elegidas y los concursos seguidos. Con /baja se borra todo.",
+    "Código abierto en [GitHub](https://github.com/concursospy/concursos-py) bajo licencia MIT."
+  ],
+  "logo": "",
+  "logo_descripcion": "Logo de Concursos PY"
+}
