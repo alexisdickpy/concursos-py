@@ -82,7 +82,9 @@ Elegí abajo qué avisos querés recibir. Podés cambiarlo cuando quieras desde 
   ayuda: `<b>Concursos PY</b>
 Te aviso los concursos públicos nuevos de <a href="https://paraguayconcursa.mef.gov.py">Paraguay Concursa</a>.
 
-En cada aviso podés tocar <b>Seguir este concurso</b> para enterarte de prórrogas y cambios de estado.`,
+En cada aviso podés tocar <b>Seguir este concurso</b> para enterarte de prórrogas y cambios de estado.
+
+Servicio independiente, no oficial.`,
   botonPrivacidad: `Privacidad`,
   botonBorrarDatos: `Borrar mis datos`,
 
@@ -108,6 +110,9 @@ El código es abierto y se puede revisar en https://github.com/alexisdickpy/conc
   listo: `Listo`,
 
   // ─── Avisos de concursos (canal y bot) ───
+  // Línea final de cada aviso. {url} es el enlace a la ficha del concurso.
+  fuenteAviso: `Fuente <a href="{url}">Paraguay Concursa</a> (MEF).`,
+  // Aviso de independencia de la API de datos abiertos.
   avisoIndependencia: `Servicio independiente, no oficial.`,
   nuevoConcurso: `<b>Nuevo concurso</b>`,
   prorroga: `<b>Prórroga de un concurso que seguís</b>`,
