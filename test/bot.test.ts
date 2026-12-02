@@ -47,7 +47,11 @@ describe('leerComando', () => {
 
 describe('menú', () => {
   it('tiene pocas opciones', () => {
-    expect(COMANDOS.map((c) => c.command)).toEqual(['avisos', 'siguiendo', 'ayuda']);
+    expect(COMANDOS).toEqual([
+      { command: 'avisos', description: 'Mis avisos' },
+      { command: 'siguiendo', description: 'Concursos que sigo' },
+      { command: 'ayuda', description: 'Ayuda' },
+    ]);
   });
 });
 
@@ -220,16 +224,30 @@ describe('seguimientos', () => {
 });
 
 describe('/baja y bloqueo', () => {
-  it('/baja borra todo', async () => {
-    const { db, d1, enviar, ultimo } = preparar();
+  it('Borrar mis datos pide confirmación y borra todo', async () => {
+    const { db, d1, enviar, ultimo, ultimosBotones } = preparar();
     await guardarConcursos(db, [concurso(8)]);
     await enviar(boton(`inst:${claveInstitucion(concurso(8).institucion)}:0`));
     await enviar(boton('seguir:8'));
-    await enviar(texto('/baja'));
+    await enviar(boton('baja'));
+    expect(ultimo()).toContain('¿Seguro');
+    expect(textos(ultimosBotones())).toEqual(['Sí, borrar todo', 'Cancelar']);
+    expect(d1.filas('SELECT COUNT(*) AS n FROM suscriptores')).toEqual([{ n: 1 }]);
+    await enviar(boton('baja:si'));
     expect(ultimo()).toContain('Borré tu suscripción');
     for (const tabla of ['suscriptores', 'filtros', 'seguimientos']) {
       expect(d1.filas(`SELECT COUNT(*) AS n FROM ${tabla}`)).toEqual([{ n: 0 }]);
     }
+  });
+
+  it('cancelar no borra nada, y /baja también pide confirmación', async () => {
+    const { d1, enviar, ultimo } = preparar();
+    await enviar(texto('/start'));
+    await enviar(texto('/baja'));
+    expect(ultimo()).toContain('¿Seguro');
+    await enviar(boton('baja:no'));
+    expect(ultimo()).toBe('No se borró nada.');
+    expect(d1.filas('SELECT COUNT(*) AS n FROM suscriptores')).toEqual([{ n: 1 }]);
   });
 
   it('si bloquean el bot, borra todo', async () => {
@@ -244,14 +262,18 @@ describe('/baja y bloqueo', () => {
 });
 
 describe('textos informativos', () => {
-  it('/ayuda explica también privacidad y baja', async () => {
-    const { enviar, ultimo } = preparar();
+  it('/ayuda es corta y ofrece Privacidad y Borrar mis datos', async () => {
+    const { enviar, ultimo, ultimosBotones } = preparar();
     await enviar(texto('/ayuda'));
-    expect(ultimo()).toContain('/avisos');
-    expect(ultimo()).toContain('/baja');
-    expect(ultimo()).toContain('/privacidad');
-    await enviar(texto('/privacidad'));
+    expect(ultimo()).toContain('Seguir este concurso');
+    expect(ultimo()).not.toContain('/instituciones');
+    expect(textos(ultimosBotones())).toEqual(['Privacidad', 'Borrar mis datos']);
+    await enviar(boton('privacidad'));
     expect(ultimo()).toContain('No guardo tu nombre');
+  });
+
+  it('responde a comandos desconocidos', async () => {
+    const { enviar, ultimo } = preparar();
     await enviar(texto('/palabra salud'));
     expect(ultimo()).toContain('No entendí');
   });

@@ -3,6 +3,7 @@
 import type { ConcursoGuardado } from './db';
 import { PORTAL_URL, type Concurso } from './source';
 import type { Cambio } from './sync';
+import { TEXTOS } from './textos';
 
 export interface Boton {
   readonly text: string;
@@ -19,7 +20,7 @@ export interface Mensaje {
 
 export type Destino = 'canal' | 'privado';
 
-export const AVISO_INDEPENDENCIA = 'Servicio independiente, no oficial.';
+export const AVISO_INDEPENDENCIA: string = TEXTOS.avisoIndependencia;
 const MAX_CAMPO = 300;
 
 export function escapar(texto: string): string {
@@ -62,12 +63,12 @@ function datosConcurso(c: Concurso): string[] {
 }
 
 export function mensajeConcurso(c: Concurso, destino: Destino, botUsername: string | null): Mensaje {
-  const texto = ['<b>Nuevo concurso</b>', '', ...datosConcurso(c), '', lineaFuente(c.url)].join('\n');
-  const botones: Boton[][] = [[{ text: 'Ver en Paraguay Concursa', url: c.url }]];
+  const texto = [TEXTOS.nuevoConcurso, '', ...datosConcurso(c), '', lineaFuente(c.url)].join('\n');
+  const botones: Boton[][] = [[{ text: TEXTOS.botonVerEnPortal, url: c.url }]];
   if (destino === 'privado') {
-    botones.push([{ text: 'Seguir este concurso', callback_data: `${CALLBACK_SEGUIR}${c.id}` }]);
+    botones.push([{ text: TEXTOS.botonSeguirConcurso, callback_data: `${CALLBACK_SEGUIR}${c.id}` }]);
   } else if (botUsername) {
-    botones.push([{ text: 'Seguir en el bot', url: enlaceSeguir(botUsername, c.id) }]);
+    botones.push([{ text: TEXTOS.botonSeguirEnBot, url: enlaceSeguir(botUsername, c.id) }]);
   }
   return { texto, botones };
 }
@@ -92,7 +93,7 @@ export function mensajeCambios(concurso: ConcursoGuardado, cambios: readonly Cam
     (c) => c.campo === 'fin_postulacion' && c.antes !== null && c.despues !== null && c.despues > c.antes,
   );
   const texto = [
-    `<b>${prorroga ? 'Prórroga de un concurso que seguís' : 'Novedad de un concurso que seguís'}</b>`,
+    prorroga ? TEXTOS.prorroga : TEXTOS.novedad,
     '',
     `<b>${campo(concurso.titulo)}</b>`,
     campo(concurso.institucion),
@@ -105,8 +106,8 @@ export function mensajeCambios(concurso: ConcursoGuardado, cambios: readonly Cam
   return {
     texto,
     botones: [
-      [{ text: 'Ver en Paraguay Concursa', url: concurso.url }],
-      [{ text: 'Dejar de seguir', callback_data: `${CALLBACK_DEJAR}${concurso.id}` }],
+      [{ text: TEXTOS.botonVerEnPortal, url: concurso.url }],
+      [{ text: TEXTOS.botonDejarSeguirConcurso, callback_data: `${CALLBACK_DEJAR}${concurso.id}` }],
     ],
   };
 }

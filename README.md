@@ -17,7 +17,7 @@ Concursos PY revisa periódicamente el portal público [Paraguay Concursa](https
   | Por institución | Solo los concursos de las instituciones marcadas en una lista |
   | Ninguno | Ningún aviso |
 
-  El menú tiene `/avisos` (cambiar la opción), `/siguiendo` y `/ayuda`. También funcionan `/instituciones`, `/privacidad` y `/baja` (borra todos los datos).
+  El menú tiene **Mis avisos**, **Concursos que sigo** y **Ayuda**. Desde la ayuda se ve la política de privacidad y se pueden borrar todos los datos. Los textos del bot se cambian en `src/textos.ts` (ver [`docs/CAMBIAR-TEXTOS.md`](docs/CAMBIAR-TEXTOS.md)).
 
   El botón **Seguir este concurso** avisa las prórrogas y los cambios de estado de ese concurso.
 - **Web y datos abiertos.** Listado consultable y descargas en CSV y JSON.
