@@ -1,4 +1,4 @@
-// Enlaces del sitio. Es el único lugar que hay que editar al poner el servicio en línea.
+// Enlaces del sitio. Los textos y el logo están en contenido.json.
 window.CONCURSOS_PY = {
   // Dirección del Worker, sin barra final. Por ejemplo "https://concursos-py.<cuenta>.workers.dev".
   api: 'https://concursos-py.alexis-dick7.workers.dev',
@@ -6,6 +6,4 @@ window.CONCURSOS_PY = {
   canal: 'https://t.me/ConcursosPY',
   // Enlace al bot de Telegram. Por ejemplo "https://t.me/ConcursosPYBot".
   bot: 'https://t.me/ConcursosPYBot',
-  // Imagen del logo dentro de web/. Si no existe, se muestra solo el nombre.
-  logo: 'logo.png',
 };

@@ -88,3 +88,19 @@ tbody tr:nth-child(even) { background: var(--fila); }
   td { border: 0; padding: .15rem 0; }
   td[data-etiqueta]::before { content: attr(data-etiqueta) " "; color: var(--suave); }
 }
+
+.paginas { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: 1rem; }
+.paginas button {
+  min-width: 2.5rem;
+  padding: .45rem .75rem;
+  font: inherit;
+  color: var(--acento);
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+  cursor: pointer;
+}
+.paginas button[aria-current="page"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); font-weight: 600; }
+.paginas button:disabled { color: var(--suave); cursor: default; opacity: .6; }
+.paginas button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.paginas span { color: var(--suave); padding: 0 .25rem; }

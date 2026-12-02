@@ -1,0 +1,41 @@
+# Configuración de Pages CMS (https://pagescms.org) para editar los textos de la web sin tocar código.
+media:
+  input: web/imagenes
+  output: imagenes
+content:
+  - name: web
+    label: Textos de la web
+    type: file
+    path: web/contenido.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: subtitulo, label: Aclaración debajo del título, type: string }
+      - name: presentacion
+        label: Presentación
+        type: text
+        description: 'Para un enlace escribí [texto](https://dirección).'
+      - { name: boton_canal, label: Botón del canal, type: string }
+      - { name: boton_bot, label: Botón del bot, type: string }
+      - { name: titulo_listado, label: Título del listado, type: string }
+      - name: por_pagina
+        label: Concursos por página
+        type: number
+        options: { min: 5, max: 100 }
+      - { name: titulo_datos, label: Título de datos abiertos, type: string }
+      - { name: datos_intro, label: Texto de datos abiertos, type: text }
+      - name: datos_licencia
+        label: Licencia de los datos
+        type: text
+        description: 'Para un enlace escribí [texto](https://dirección).'
+      - { name: titulo_legal, label: Título del aviso legal, type: string }
+      - name: aviso_legal
+        label: Párrafos del aviso legal
+        type: text
+        list: true
+        description: 'Para un enlace escribí [texto](https://dirección).'
+      - name: logo
+        label: Logo
+        type: image
+        description: 'Imagen cuadrada, PNG o SVG. Si queda vacío, se muestra solo el nombre.'
+      - { name: logo_descripcion, label: Descripción del logo para lectores de pantalla, type: string }

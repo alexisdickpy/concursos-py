@@ -6,6 +6,8 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D30 | Listado por páginas | La web muestra 20 concursos por página, con botones Anterior, números y Siguiente. Buscar o cambiar la etapa vuelve a la página 1. La cantidad se cambia en `web/contenido.json` | Pedido del mantenedor: la lista larga cansa |
+| D29 | Edición de la web | Textos y logo de la web en `web/contenido.json`, editables con Pages CMS (`.pages.yml`, guía en `docs/CAMBIAR-WEB.md`). Los enlaces se escriben `[texto](https://...)` y se arman sin interpretar HTML. Reemplaza a D20 | Pedido del mantenedor: editar la web sin código |
 | D28 | Repositorio | El repositorio pasa de `alexisdickpy/concursos-py` a la organización `concursospy/concursos-py`. La web queda en `https://concursospy.github.io/concursos-py/` y el `User-Agent` cita la nueva dirección | Pedido del mantenedor: el proyecto tiene cuenta propia |
 | D27 | Aviso de independencia | Los avisos de concursos citan la fuente pero ya no dicen "Servicio independiente, no oficial". La aclaración queda en la ayuda del bot, la web, la API y el README | Pedido del mantenedor: avisos más limpios |
 | D26 | Textos y ayuda | Todos los textos del bot en `src/textos.ts`, editables desde GitHub (guía en `docs/CAMBIAR-TEXTOS.md`). Menú "Mis avisos", "Concursos que sigo" y "Ayuda". La ayuda es corta, con botones "Privacidad" y "Borrar mis datos", y borrar pide confirmación | Pedido del mantenedor: menú simple y textos fáciles de cambiar |

@@ -13,22 +13,22 @@
   <a class="saltar" href="#contenido">Ir al listado</a>
   <header class="cabecera">
     <div class="marca">
-      <img id="logo" alt="Logo de Paraguay Concursa" width="48" height="48" hidden>
+      <img id="logo" alt="Logo de Concursos PY" width="48" height="48" hidden>
       <div>
-        <h1>Concursos PY</h1>
-        <p class="aviso">Servicio independiente, no oficial</p>
+        <h1 data-texto="titulo">Concursos PY</h1>
+        <p class="aviso" data-texto="subtitulo">Servicio independiente, no oficial</p>
       </div>
     </div>
-    <p class="intro">Los concursos públicos de ingreso a la función pública de Paraguay, apenas se publican en <a href="https://paraguayconcursa.mef.gov.py" rel="noopener">Paraguay Concursa</a>.</p>
+    <p class="intro" data-texto="presentacion">Los concursos públicos de ingreso a la función pública de Paraguay, apenas se publican en <a href="https://paraguayconcursa.mef.gov.py" rel="noopener">Paraguay Concursa</a>.</p>
     <nav class="acciones" aria-label="Formas de recibir avisos">
-      <a id="enlace-canal" class="boton" href="#" hidden>Canal de Telegram</a>
-      <a id="enlace-bot" class="boton secundario" href="#" hidden>Avisos personales en el bot</a>
+      <a id="enlace-canal" class="boton" href="#" data-texto="boton_canal" hidden>Canal de Telegram</a>
+      <a id="enlace-bot" class="boton secundario" href="#" data-texto="boton_bot" hidden>Avisos personales en el bot</a>
     </nav>
   </header>
 
   <main id="contenido">
     <section aria-labelledby="titulo-listado">
-      <h2 id="titulo-listado">Concursos</h2>
+      <h2 id="titulo-listado" data-texto="titulo_listado">Concursos</h2>
       <form class="filtros" role="search" onsubmit="return false">
         <label for="buscar">Buscar por cargo o institución</label>
         <input id="buscar" type="search" autocomplete="off" placeholder="Por ejemplo, salud o analista">
@@ -56,23 +56,26 @@
           <tbody></tbody>
         </table>
       </div>
+      <nav id="paginas" class="paginas" aria-label="Páginas del listado" hidden></nav>
     </section>
 
     <section aria-labelledby="titulo-datos">
-      <h2 id="titulo-datos">Datos abiertos</h2>
-      <p>Descargá el listado completo para analizarlo o reutilizarlo.</p>
+      <h2 id="titulo-datos" data-texto="titulo_datos">Datos abiertos</h2>
+      <p data-texto="datos_intro">Descargá el listado completo para analizarlo o reutilizarlo.</p>
       <p id="descargas" hidden>
         <a id="descarga-csv" class="boton secundario" href="#">Descargar CSV</a>
         <a id="descarga-json" class="boton secundario" href="#">Descargar JSON</a>
       </p>
-      <p>Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>. Al reutilizar los datos, citá como fuente a Paraguay Concursa, Ministerio de Economía y Finanzas.</p>
+      <p data-texto="datos_licencia">Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener">CC BY 4.0</a>. Al reutilizar los datos, citá como fuente a Paraguay Concursa, Ministerio de Economía y Finanzas.</p>
     </section>
 
     <section aria-labelledby="titulo-legal">
-      <h2 id="titulo-legal">Aviso legal y privacidad</h2>
-      <p>Concursos PY es un servicio independiente y no oficial. La información proviene del portal público Paraguay Concursa del Ministerio de Economía y Finanzas. Ante cualquier diferencia, vale lo publicado en el portal oficial. El nombre y el logo de Paraguay Concursa pertenecen a sus titulares y se usan solo para identificar la fuente.</p>
-      <p>Esta página no usa cookies ni rastreadores. El bot guarda solo el identificador de chat de Telegram, las instituciones elegidas y los concursos seguidos. Con /baja se borra todo.</p>
-      <p>Código abierto en <a href="https://github.com/concursospy/concursos-py" rel="noopener">GitHub</a> bajo licencia MIT.</p>
+      <h2 id="titulo-legal" data-texto="titulo_legal">Aviso legal y privacidad</h2>
+      <div data-parrafos="aviso_legal">
+        <p>Concursos PY es un servicio independiente y no oficial. La información proviene del portal público Paraguay Concursa del Ministerio de Economía y Finanzas. Ante cualquier diferencia, vale lo publicado en el portal oficial. El nombre y el logo de Paraguay Concursa pertenecen a sus titulares y se usan solo para identificar la fuente.</p>
+        <p>Esta página no usa cookies ni rastreadores. El bot guarda solo el identificador de chat de Telegram, las instituciones elegidas y los concursos seguidos. Con /baja se borra todo.</p>
+        <p>Código abierto en <a href="https://github.com/concursospy/concursos-py" rel="noopener">GitHub</a> bajo licencia MIT.</p>
+      </div>
     </section>
   </main>
 </body>

@@ -85,7 +85,7 @@ Hace falta una cuenta de Cloudflare (plan gratuito) y un bot de Telegram creado 
    curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://<worker>/admin/sync
    ```
 7. Opcional: `POST /admin/publicar-abiertos` publica en el canal los concursos abiertos (una sola vez).
-8. Para la web, activar GitHub Pages con origen "GitHub Actions" y completar `web/config.js`.
+8. Para la web, activar GitHub Pages con origen "GitHub Actions" y completar `web/config.js`. Textos y logo en `web/contenido.json`, editables con Pages CMS (`docs/CAMBIAR-WEB.md`).
 
 La guía paso a paso del despliegue de este proyecto está en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
 
