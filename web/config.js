@@ -3,9 +3,9 @@ window.CONCURSOS_PY = {
   // Dirección del Worker, sin barra final. Por ejemplo "https://concursos-py.<cuenta>.workers.dev".
   api: '',
   // Enlace al canal público de Telegram. Por ejemplo "https://t.me/ConcursosPY".
-  canal: '',
+  canal: 'https://t.me/ConcursosPY',
   // Enlace al bot de Telegram. Por ejemplo "https://t.me/ConcursosPYBot".
-  bot: '',
+  bot: 'https://t.me/ConcursosPYBot',
   // Imagen del logo dentro de web/. Si no existe, se muestra solo el nombre.
   logo: 'logo.png',
 };
