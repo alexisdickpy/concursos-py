@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D28 | Repositorio | El repositorio pasa de `alexisdickpy/concursos-py` a la organización `concursospy/concursos-py`. La web queda en `https://concursospy.github.io/concursos-py/` y el `User-Agent` cita la nueva dirección | Pedido del mantenedor: el proyecto tiene cuenta propia |
 | D27 | Aviso de independencia | Los avisos de concursos citan la fuente pero ya no dicen "Servicio independiente, no oficial". La aclaración queda en la ayuda del bot, la web, la API y el README | Pedido del mantenedor: avisos más limpios |
 | D26 | Textos y ayuda | Todos los textos del bot en `src/textos.ts`, editables desde GitHub (guía en `docs/CAMBIAR-TEXTOS.md`). Menú "Mis avisos", "Concursos que sigo" y "Ayuda". La ayuda es corta, con botones "Privacidad" y "Borrar mis datos", y borrar pide confirmación | Pedido del mantenedor: menú simple y textos fáciles de cambiar |
 | D25 | Opción por defecto | "Todos los concursos" queda marcado por defecto. Elegir "Por institución" sin marcar ninguna sigue recibiendo todos | Pedido del mantenedor: que nadie quede sin avisos por error |

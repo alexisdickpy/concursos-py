@@ -3,7 +3,7 @@
 ## 1. Primera sesión (Claude Code en la nube)
 
 ```
-Proyecto Concursos PY (repo público alexisdickpy/concursos-py).
+Proyecto Concursos PY (repo público concursospy/concursos-py).
 1. Leé AGENTS.md y docs/STATUS.md.
 2. Creá en GitHub las issues de docs/ROADMAP.md, una por fila, en orden, con etiquetas por fase y la etiqueta
    "mantenedor" en las marcadas [Mantenedor]. Anotá los números en docs/STATUS.md.
@@ -19,7 +19,7 @@ El repo es público: cero secretos o datos personales, código y textos de nivel
 ## 2. Retomar (cualquier agente, cualquier momento)
 
 ```
-Proyecto Concursos PY (alexisdickpy/concursos-py). Leé AGENTS.md y docs/STATUS.md, revisá ramas y PRs abiertos
+Proyecto Concursos PY (concursospy/concursos-py). Leé AGENTS.md y docs/STATUS.md, revisá ramas y PRs abiertos
 y seguí en modo autónomo desde donde quedó. Al terminar, actualizá docs/PENDIENTES.md y resumime lo que me toca.
 ```
 
