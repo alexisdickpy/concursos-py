@@ -46,7 +46,7 @@ Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los 
 
 ## Registro
 
-- 02/12/2026 · Telegram creado por el mantenedor: bot `@ConcursosPYBot` y canal `@ConcursosPY`, cargados en `wrangler.jsonc` y `web/config.js`.
+- 02/12/2026 · Telegram creado por el mantenedor: bot `@ConcursosPYBot` y canal `@ConcursosPY`, cargados en `wrangler.jsonc` y `web/config.js`. Base D1 creada y su ID cargado en `wrangler.jsonc`.
 - 01/12/2026 · F4-01 (#12): guía de despliegue, flujo Administrar y prueba local.
 - 01/12/2026 · F3-03 (#11): documentación pública.
 - 01/12/2026 · F3-02 (#10): web sobria y accesible con buscador, tabla, descargas y aviso legal.

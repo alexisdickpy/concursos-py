@@ -12,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "concursos-py",
-      // Marcador: reemplazar por el ID que devuelve `wrangler d1 create concursos-py`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "cd0e2b3f-9ebf-449f-89c0-5f62f2771bea",
       "migrations_dir": "migrations"
     }
   ],

@@ -22,7 +22,7 @@ Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y 
 
 1. Creá una cuenta gratuita en https://dash.cloudflare.com.
 2. Menú **Storage & Databases → D1 → Create database**. Nombre `concursos-py`. Copiá el **Database ID**.
-3. En GitHub, editá `wrangler.jsonc` y reemplazá `00000000-0000-0000-0000-000000000000` por ese ID. (O pasáselo al agente.)
+3. Hecho: el ID de la base ya está en `wrangler.jsonc`.
 4. Menú **Workers & Pages → Create → Import a repository**. Conectá GitHub y elegí `concursos-py`.
    - **Deploy command**: `npx wrangler d1 migrations apply concursos-py --remote && npx wrangler deploy`
    - Tocá **Deploy**. Cada cambio en `main` se publicará solo.
