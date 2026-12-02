@@ -32,7 +32,7 @@ export const TEXTOS = {
   // ─── Descripción del bot (cuadro "¿Qué puede hacer este bot?") ───
   // Sin formato. La dirección escrita completa se vuelve un enlace.
   descripcion: `Te aviso cada concurso público nuevo publicado en Paraguay Concursa (https://paraguayconcursa.mef.gov.py), con la opción de elegir instituciones. Servicio independiente, no oficial.`,
-  descripcionCorta: `Avisos de concursos públicos de Paraguay. Servicio independiente, no oficial.`,
+  descripcionCorta: `Avisos de concursos públicos de Paraguay.`,
 
   // ─── Bienvenida (primer /start) ───
   bienvenida: `<b>Hola. Soy el bot de Concursos PY.</b>
