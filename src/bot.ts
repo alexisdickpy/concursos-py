@@ -246,7 +246,8 @@ async function leerEstado(c: Conversacion): Promise<EstadoSuscriptor> {
   const fila = suscriptor?.results[0] as { modo: string; pausado: number } | undefined;
   const instituciones = Number((cantidad?.results[0] as { n: number } | undefined)?.n ?? 0);
   if (!fila || fila.pausado === 1) return { modo: 'ninguno', instituciones };
-  return { modo: fila.modo === 'filtros' ? 'instituciones' : 'todos', instituciones };
+  // Mientras no marque ninguna institución, recibe todos (la opción por defecto).
+  return { modo: fila.modo === 'filtros' && instituciones > 0 ? 'instituciones' : 'todos', instituciones };
 }
 
 async function guardarModo(c: Conversacion, modo: Modo): Promise<void> {
@@ -276,9 +277,6 @@ function describirEstado(estado: EstadoSuscriptor): string {
     case 'ninguno':
       return 'Ahora <b>no recibís ningún aviso</b>.';
     case 'instituciones':
-      if (estado.instituciones === 0) {
-        return 'Elegiste recibir por institución, pero <b>no marcaste ninguna</b>. Usá /instituciones.';
-      }
       return `Ahora recibís solo los concursos de <b>${estado.instituciones} ${
         estado.instituciones === 1 ? 'institución' : 'instituciones'
       }</b>. Las cambiás con /instituciones.`;
@@ -369,7 +367,7 @@ async function mostrarInstituciones(c: Conversacion, pagina: number, forma: 'res
   const texto = [
     '<b>Elegí las instituciones</b>',
     '',
-    'Tocá una para marcarla o desmarcarla. Vas a recibir los concursos de las que tengan ✅.',
+    'Tocá una para marcarla o desmarcarla. Vas a recibir los concursos de las que tengan ✅. Si no marcás ninguna, seguís recibiendo todos.',
     '',
     `Marcadas ${marcadas.size} · Página ${actual + 1} de ${paginas}`,
   ].join('\n');

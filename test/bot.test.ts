@@ -159,12 +159,13 @@ describe('por institución', () => {
     expect(textos(ultimosBotones())).toEqual(['INSTITUCIÓN 20', 'INSTITUCIÓN 21', 'INSTITUCIÓN 22', '« Anterior', 'Listo']);
   });
 
-  it('avisa si eligió por institución sin marcar ninguna', async () => {
-    const { db, enviar, ultimo } = preparar();
+  it('si no marca ninguna institución, sigue marcado Todos', async () => {
+    const { db, enviar, ultimo, ultimosBotones } = preparar();
     await guardarConcursos(db, [concurso(1)]);
     await enviar(boton('modo:instituciones'));
     await enviar(boton('listo'));
-    expect(ultimo()).toContain('no marcaste ninguna');
+    expect(ultimo()).toContain('recibís <b>todos</b>');
+    expect(textos(ultimosBotones())).toEqual(['✅ Todos los concursos', 'Por institución', 'Ninguno']);
   });
 
   it(`limita a ${MAX_INSTITUCIONES} instituciones`, async () => {

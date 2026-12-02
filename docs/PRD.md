@@ -19,7 +19,7 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
 ### 2.2 Bot de Telegram (avisos personales)
 - `/start`: suscribe, enlaza a Paraguay Concursa y ofrece tres botones. **Por defecto la persona recibe todos los concursos nuevos.**
   - **Todos los concursos.**
-  - **Por institución**: lista de instituciones con botones, en orden alfabético y de a 10 por página. Se marcan y desmarcan varias (hasta 30). Recibe solo los concursos de las marcadas.
+  - **Por institución**: lista de instituciones con botones, en orden alfabético y de a 10 por página. Se marcan y desmarcan varias (hasta 30). Recibe solo los concursos de las marcadas; si no marca ninguna, sigue recibiendo todos.
   - **Ninguno**: no recibe ningún aviso, tampoco de los concursos que sigue.
 - "Seguir este concurso" (botón en cada aviso): avisa prórrogas (cambio de fechas) y cambios de estado de ese concurso. `/siguiendo` lista y permite dejar de seguir.
 - Menú corto: `/avisos`, `/siguiendo` y `/ayuda`. También funcionan `/instituciones`, `/privacidad` y `/baja` (borra todo), explicados en `/ayuda`.

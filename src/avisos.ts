@@ -79,7 +79,10 @@ async function suscriptoresActivos(db: D1Database): Promise<Suscriptor[]> {
   for (const fila of (filtros?.results ?? []) as { chat_id: number; valor: string }[]) {
     porChat.get(fila.chat_id)?.instituciones?.add(fila.valor);
   }
-  return [...porChat.values()];
+  // Sin instituciones marcadas recibe todos (la opción por defecto).
+  return [...porChat.values()].map((s) =>
+    s.instituciones !== null && s.instituciones.size === 0 ? { ...s, instituciones: null } : s,
+  );
 }
 
 /** Encola, a quien sigue cada concurso y no pausó los avisos, un mensaje con sus cambios. */
