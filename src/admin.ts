@@ -11,11 +11,12 @@ import { insertarEnvio } from './avisos';
 import { COMANDOS } from './bot';
 import { COLUMNAS_CONCURSO, type FilaConcurso, desdeFila, ejecutarEnLotes, guardarMeta, leerMeta } from './db';
 import type { Env } from './env';
-import { AVISO_INDEPENDENCIA, mensajeConcurso } from './format';
+import { mensajeConcurso } from './format';
 import { igualSeguro } from './seguridad';
-import { type Fetcher, PORTAL_URL } from './source';
+import type { Fetcher } from './source';
 import { tareaDeliver, tareaSync, telegramPara } from './tareas';
 import type { Telegram } from './telegram';
+import { TEXTOS } from './textos';
 
 export const RUTA_WEBHOOK = '/telegram/webhook';
 
@@ -63,15 +64,8 @@ async function registrarWebhook(env: Env, telegram: Telegram, origen: string): P
     allowed_updates: ['message', 'callback_query', 'my_chat_member'],
   });
   await telegram.llamar('setMyCommands', { commands: COMANDOS });
-  await telegram.llamar('setMyShortDescription', {
-    short_description: `Avisos de concursos públicos de Paraguay. ${AVISO_INDEPENDENCIA}`,
-  });
-  // La descripción no admite formato; Telegram vuelve clickeable la dirección escrita completa.
-  await telegram.llamar('setMyDescription', {
-    description:
-      `Te aviso cada concurso público nuevo publicado en Paraguay Concursa (${PORTAL_URL}), ` +
-      `con la opción de elegir instituciones. ${AVISO_INDEPENDENCIA}`,
-  });
+  await telegram.llamar('setMyShortDescription', { short_description: TEXTOS.descripcionCorta });
+  await telegram.llamar('setMyDescription', { description: TEXTOS.descripcion });
   const yo = await telegram.llamar<{ username?: string }>('getMe', {});
   if (yo.username) await env.DB.batch([guardarMeta(env.DB, 'bot_username', yo.username)]);
   return { evento: 'webhook', webhook, bot: yo.username ?? null };
