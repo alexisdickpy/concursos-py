@@ -6,6 +6,8 @@
   // Dirección pública en workers.dev; sin direcciones de vista previa por versión.
   "workers_dev": true,
   "preview_urls": false,
+  // Antes de cada publicación se revisan los textos del bot; si fallan, no se publica.
+  "build": { "command": "node scripts/validar-textos.mjs" },
   "observability": { "enabled": true },
   "triggers": {
     // Lectura del portal cada 30 minutos y despacho de la cola cada minuto.

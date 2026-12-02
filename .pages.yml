@@ -1,4 +1,5 @@
-# Configuración de Pages CMS (https://pagescms.org) para editar los textos de la web sin tocar código.
+# Configuración de Pages CMS (https://pagescms.org) para editar los textos de la web y del bot sin tocar código.
+# Formato de los textos del bot en docs/CAMBIAR-TEXTOS.md.
 media:
   input: web/imagenes
   output: imagenes
@@ -39,3 +40,249 @@ content:
         type: image
         description: 'Imagen cuadrada, PNG o SVG. Si queda vacío, se muestra solo el nombre.'
       - { name: logo_descripcion, label: Descripción del logo para lectores de pantalla, type: string }
+  - name: bot
+    label: Textos del bot
+    type: file
+    path: src/textos.json
+    format: json
+    fields:
+      - name: menuAvisos
+        label: 'Menú · Mis avisos'
+        type: string
+        required: true
+      - name: menuSiguiendo
+        label: 'Menú · Concursos que sigo'
+        type: string
+        required: true
+      - name: menuAyuda
+        label: 'Menú · Ayuda'
+        type: string
+        required: true
+      - name: descripcion
+        label: 'Descripción del bot (¿Qué puede hacer este bot?)'
+        type: text
+        required: true
+        description: 'Sin formato, hasta 512 caracteres. La dirección escrita completa se vuelve un enlace.'
+      - name: descripcionCorta
+        label: 'Descripción corta del perfil del bot'
+        type: string
+        required: true
+        description: 'Sin formato, hasta 120 caracteres.'
+      - name: bienvenida
+        label: 'Bienvenida (primer /start)'
+        type: text
+        required: true
+      - name: avisosTitulo
+        label: 'Mis avisos · Título'
+        type: string
+        required: true
+      - name: avisosTodos
+        label: 'Mis avisos · Recibe todos'
+        type: string
+        required: true
+      - name: avisosNinguno
+        label: 'Mis avisos · No recibe ninguno'
+        type: string
+        required: true
+      - name: avisosUnaInstitucion
+        label: 'Mis avisos · Una institución'
+        type: string
+        required: true
+      - name: avisosVariasInstituciones
+        label: 'Mis avisos · Varias instituciones'
+        type: text
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: avisosElegi
+        label: 'Mis avisos · Pedido de elegir'
+        type: string
+        required: true
+      - name: botonTodos
+        label: 'Mis avisos · Botón Todos'
+        type: string
+        required: true
+      - name: botonPorInstitucion
+        label: 'Mis avisos · Botón Por institución'
+        type: string
+        required: true
+      - name: botonNinguno
+        label: 'Mis avisos · Botón Ninguno'
+        type: string
+        required: true
+      - name: confirmaTodos
+        label: 'Mis avisos · Confirmación Todos'
+        type: string
+        required: true
+      - name: confirmaNinguno
+        label: 'Mis avisos · Confirmación Ninguno'
+        type: string
+        required: true
+      - name: confirmaPorInstitucion
+        label: 'Mis avisos · Confirmación Por institución'
+        type: string
+        required: true
+      - name: institucionesTitulo
+        label: 'Instituciones · Título'
+        type: string
+        required: true
+      - name: institucionesExplicacion
+        label: 'Instituciones · Explicación'
+        type: text
+        required: true
+      - name: institucionesPie
+        label: 'Instituciones · Pie de página'
+        type: string
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: institucionesVacia
+        label: 'Instituciones · Lista vacía'
+        type: text
+        required: true
+      - name: institucionAgregada
+        label: 'Instituciones · Agregada'
+        type: string
+        required: true
+      - name: institucionQuitada
+        label: 'Instituciones · Quitada'
+        type: string
+        required: true
+      - name: institucionNoEncontrada
+        label: 'Instituciones · No encontrada'
+        type: string
+        required: true
+      - name: limiteInstituciones
+        label: 'Instituciones · Límite alcanzado'
+        type: string
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: botonAnterior
+        label: 'Instituciones · Botón Anterior'
+        type: string
+        required: true
+      - name: botonSiguiente
+        label: 'Instituciones · Botón Siguiente'
+        type: string
+        required: true
+      - name: botonListo
+        label: 'Instituciones · Botón Listo'
+        type: string
+        required: true
+      - name: siguiendoTitulo
+        label: 'Concursos que sigo · Título'
+        type: string
+        required: true
+      - name: siguiendoVacio
+        label: 'Concursos que sigo · Sin concursos'
+        type: text
+        required: true
+      - name: botonDejarDeSeguir
+        label: 'Concursos que sigo · Botón Dejar de seguir'
+        type: string
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: seguir
+        label: 'Seguir · Confirmación'
+        type: text
+        required: true
+      - name: dejar
+        label: 'Seguir · Dejó de seguir'
+        type: string
+        required: true
+      - name: limiteSeguimientos
+        label: 'Seguir · Límite alcanzado'
+        type: text
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: concursoInexistente
+        label: 'Seguir · Concurso no encontrado'
+        type: string
+        required: true
+      - name: seguirYSuscribir
+        label: 'Seguir · Aviso de suscripción'
+        type: text
+        required: true
+      - name: ayuda
+        label: 'Ayuda'
+        type: text
+        required: true
+      - name: botonPrivacidad
+        label: 'Ayuda · Botón Privacidad'
+        type: string
+        required: true
+      - name: botonBorrarDatos
+        label: 'Ayuda · Botón Borrar mis datos'
+        type: string
+        required: true
+      - name: privacidad
+        label: 'Privacidad'
+        type: text
+        required: true
+      - name: bajaConfirmar
+        label: 'Borrar datos · Pregunta'
+        type: text
+        required: true
+      - name: botonBajaSi
+        label: 'Borrar datos · Botón Sí'
+        type: string
+        required: true
+      - name: botonBajaNo
+        label: 'Borrar datos · Botón Cancelar'
+        type: string
+        required: true
+      - name: baja
+        label: 'Borrar datos · Hecho'
+        type: text
+        required: true
+      - name: bajaCancelada
+        label: 'Borrar datos · Cancelado'
+        type: string
+        required: true
+      - name: noEntendi
+        label: 'Otros · No entendí'
+        type: string
+        required: true
+      - name: opcionNoDisponible
+        label: 'Otros · Opción no disponible'
+        type: string
+        required: true
+      - name: listo
+        label: 'Otros · Listo'
+        type: string
+        required: true
+      - name: fuenteAviso
+        label: 'Avisos · Línea de fuente'
+        type: string
+        required: true
+        description: 'Lo que está entre llaves lo completa el bot. Dejalo igual.'
+      - name: avisoIndependencia
+        label: 'API · Aviso de independencia'
+        type: string
+        required: true
+      - name: nuevoConcurso
+        label: 'Avisos · Título de concurso nuevo'
+        type: string
+        required: true
+      - name: prorroga
+        label: 'Avisos · Título de prórroga'
+        type: string
+        required: true
+      - name: novedad
+        label: 'Avisos · Título de novedad'
+        type: string
+        required: true
+      - name: botonVerEnPortal
+        label: 'Avisos · Botón Ver en el portal'
+        type: string
+        required: true
+      - name: botonSeguirConcurso
+        label: 'Avisos · Botón Seguir'
+        type: string
+        required: true
+      - name: botonSeguirEnBot
+        label: 'Avisos · Botón Seguir en el bot (canal)'
+        type: string
+        required: true
+      - name: botonDejarSeguirConcurso
+        label: 'Avisos · Botón Dejar de seguir'
+        type: string
+        required: true

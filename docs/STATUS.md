@@ -46,6 +46,7 @@ Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los 
 
 ## Registro
 
+- 02/12/2026 · Textos del bot editables con Pages CMS, con revisión antes de publicar (D31).
 - 02/12/2026 · Web editable con Pages CMS (D29) y listado por páginas de 20 (D30). Falta: estrenar el canal y decidir el logo (se sube desde Pages CMS).
 - 02/12/2026 · Repositorio mudado a `concursospy/concursos-py` (D28). Enlaces actualizados en el código, la web y los docs. Falta: estrenar el canal y decidir el logo.
 - 02/12/2026 · Textos del bot en `src/textos.ts` y menú simple (D26). Dirección del Worker cargada en `web/config.js`. Falta: activar GitHub Pages, publicar la web, estrenar el canal y decidir el logo.
