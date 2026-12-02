@@ -46,11 +46,11 @@ describe('encolarNuevos', () => {
 });
 
 describe('modo por institución sin instituciones marcadas', () => {
-  it('no recibe concursos nuevos', async () => {
+  it('recibe todos, que es la opción por defecto', async () => {
     const { db, d1 } = crearBase();
     await guardarConcursos(db, [concurso(1)]);
     await db.prepare("INSERT INTO suscriptores (chat_id, modo, pausado, created_at) VALUES (20, 'filtros', 0, 'x')").run();
     await encolarNuevos(db, [concurso(1)], { ...opciones, canal: '' });
-    expect(d1.filas('SELECT COUNT(*) AS n FROM envios')).toEqual([{ n: 0 }]);
+    expect(d1.filas('SELECT chat_id FROM envios')).toEqual([{ chat_id: '20' }]);
   });
 });

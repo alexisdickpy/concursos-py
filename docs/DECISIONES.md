@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D25 | Opción por defecto | "Todos los concursos" queda marcado por defecto. Elegir "Por institución" sin marcar ninguna sigue recibiendo todos | Pedido del mantenedor: que nadie quede sin avisos por error |
 | D24 | Menú del bot | Solo `/avisos`, `/siguiendo` y `/ayuda` en el menú. `/instituciones`, `/privacidad` y `/baja` siguen funcionando y se explican en `/ayuda` | Pedido del mantenedor: menos opciones |
 | D23 | Opciones de avisos | Tres opciones con botones: todos, por institución (lista paginada de a 10, varias, hasta 30) o ninguno (sin ningún aviso, igual que pausar). Se quita el filtro por palabra. La bienvenida enlaza al portal y no repite el aviso de independencia. Reemplaza en parte a D3 y D17 | Pedido del mantenedor (02/12/2026) |
 | D22 | Despliegue | Cloudflare Workers Builds conectado al repositorio aplica migraciones y despliega en cada cambio de `main` | El mantenedor no usa la terminal |
