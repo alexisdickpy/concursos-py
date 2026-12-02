@@ -50,7 +50,7 @@ src/
   sync.ts       compara con D1, guarda, detecta nuevos y cambios, encola avisos
   deliver.ts    despacha la cola respetando límites y reintentos
   bot.ts        comandos y botones del bot
-  match.ts      filtros por palabra e institución (sin tildes, por comienzo de palabra)
+  match.ts      filtro por institución (sin tildes ni mayúsculas)
   format.ts     textos y botones de los mensajes (HTML de Telegram, siempre escapado)
   api.ts        datos abiertos JSON y CSV
   telegram.ts   cliente mínimo de la Bot API
@@ -63,8 +63,8 @@ test/           pruebas
 
 - `concursos(id PK, titulo, tipo, institucion, vacancias, estado, stage, inicio_postulacion, fin_postulacion, url, first_seen_at, updated_at)`
 - `cambios(id, concurso_id, campo, antes, despues, created_at)` para estado y fechas de postulación.
-- `suscriptores(chat_id PK, modo 'todos'|'filtros', pausado, created_at)`
-- `filtros(chat_id, tipo 'palabra'|'institucion', valor normalizado)` con máximo 15 por persona.
+- `suscriptores(chat_id PK, modo 'todos'|'filtros', pausado, created_at)`. "Ninguno" es `pausado = 1`; "Por institución" es `modo = 'filtros'`.
+- `filtros(id, chat_id, tipo 'institucion', valor normalizado, etiqueta)` con máximo 30 por persona. (El tipo 'palabra' se dejó de usar, ver D23.)
 - `seguimientos(chat_id, concurso_id)`
 - `envios(id, chat_id, texto, concurso_id, botones JSON, intentos, created_at)`: cola.
 - `meta(clave, valor)`: `inicializado`, `ultima_sincronizacion`, `bot_username`.

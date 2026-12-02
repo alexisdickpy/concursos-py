@@ -61,7 +61,7 @@ describe('despachar', () => {
   it('da de baja al suscriptor que bloqueó al bot y borra todo lo suyo', async () => {
     const { db, d1 } = crearBase();
     await guardarConcursos(db, [concurso(1)]);
-    await suscribir(db, 10, { filtros: [{ tipo: 'palabra', valor: 'analista' }] });
+    await suscribir(db, 10, { filtros: [{ tipo: 'institucion', valor: 'analista' }] });
     await db.prepare('INSERT INTO seguimientos (chat_id, concurso_id, created_at) VALUES (10, 1, ?)').bind(ahora).run();
     await encolar(db, [10, 10, 11]);
     const telegram = telegramFalso(({ parametros }) => {

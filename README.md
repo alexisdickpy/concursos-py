@@ -9,19 +9,15 @@ Concursos PY revisa periódicamente el portal público [Paraguay Concursa](https
 ## Cómo usarlo
 
 - **Canal de Telegram.** Todos los concursos nuevos en etapa de postulación, apenas se publican. Cada aviso tiene un botón para ver el concurso en el portal oficial y otro para seguirlo en el bot.
-- **Bot de Telegram.** Avisos personales. Por defecto llegan todos los concursos nuevos, y se pueden elegir filtros.
+- **Bot de Telegram.** Avisos personales. Al empezar se elige con botones qué recibir.
 
-  | Comando | Para qué |
+  | Opción | Qué recibe |
   |---|---|
-  | `/start` | Suscribirse |
-  | `/palabra texto` | Recibir solo los concursos que contengan esa palabra (sin importar tildes ni mayúsculas) |
-  | `/institucion nombre` | Buscar una institución y elegirla con un botón |
-  | `/filtros` | Ver y quitar filtros |
-  | `/todos` | Volver a recibir todo |
-  | `/siguiendo` | Ver los concursos que se siguen y dejar de seguirlos |
-  | `/pausa` y `/reanudar` | Pausar o retomar los avisos |
-  | `/baja` | Borrar todos los datos |
-  | `/privacidad` y `/ayuda` | Información |
+  | Todos los concursos | Cada concurso nuevo (opción por defecto) |
+  | Por institución | Solo los concursos de las instituciones marcadas en una lista |
+  | Ninguno | Ningún aviso |
+
+  El menú tiene `/avisos` (cambiar la opción), `/siguiendo` y `/ayuda`. También funcionan `/instituciones`, `/privacidad` y `/baja` (borra todos los datos).
 
   El botón **Seguir este concurso** avisa las prórrogas y los cambios de estado de ese concurso.
 - **Web y datos abiertos.** Listado consultable y descargas en CSV y JSON.
@@ -50,7 +46,7 @@ Paraguay Concursa ──(cada 30 min)──> Worker de Cloudflare ──> D1 (SQ
 ```
 
 - El Worker lee la misma ruta paginada que usa el portal para su listado, identificándose con un `User-Agent` propio y sin saltear ninguna protección. Lee como máximo 16 páginas por pasada.
-- La primera lectura guarda lo existente sin avisar. Después, cada concurso nuevo en postulación se avisa al canal y a quienes correspondan según sus filtros.
+- La primera lectura guarda lo existente sin avisar. Después, cada concurso nuevo en postulación se avisa al canal y a quienes correspondan según su elección.
 - Los mensajes salen por una cola que respeta los límites de Telegram.
 - Todo corre en planes gratuitos: Cloudflare Workers, D1 y Cron Triggers, GitHub Pages y la Bot API de Telegram.
 
@@ -58,7 +54,7 @@ Más detalle en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) y [`docs/PRD.md`]
 
 ## Privacidad
 
-El bot guarda solo el identificador de chat de Telegram, los filtros elegidos y los concursos seguidos. No guarda nombres, números ni mensajes, y no los registra en los logs. Con `/baja` se borra todo al instante; si alguien bloquea el bot, también. La web no usa cookies ni rastreadores. Ver [`docs/PRIVACIDAD.md`](docs/PRIVACIDAD.md).
+El bot guarda solo el identificador de chat de Telegram, las instituciones elegidas y los concursos seguidos. No guarda nombres, números ni mensajes, y no los registra en los logs. Con `/baja` se borra todo al instante; si alguien bloquea el bot, también. La web no usa cookies ni rastreadores. Ver [`docs/PRIVACIDAD.md`](docs/PRIVACIDAD.md).
 
 ## Desarrollo
 

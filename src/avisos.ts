@@ -2,7 +2,7 @@
 
 import { type ConcursoGuardado, ejecutarEnLotes, enGrupos, marcadores } from './db';
 import { type Mensaje, mensajeCambios, mensajeConcurso } from './format';
-import { type Filtro, type TipoFiltro, coincide } from './match';
+import { coincideInstitucion } from './match';
 import type { Cambio } from './sync';
 
 export interface OpcionesAvisos {
@@ -14,7 +14,8 @@ export interface OpcionesAvisos {
 
 interface Suscriptor {
   readonly chatId: number;
-  readonly filtros: Filtro[];
+  /** null: recibe todos. Con valor: solo las instituciones elegidas (normalizadas). */
+  readonly instituciones: Set<string> | null;
 }
 
 export function insertarEnvio(
@@ -35,7 +36,7 @@ export function insertarEnvio(
     );
 }
 
-/** Encola cada concurso nuevo al canal y a cada suscriptor activo cuyos filtros coincidan. */
+/** Encola cada concurso nuevo al canal y a cada suscriptor activo que lo quiera recibir. */
 export async function encolarNuevos(
   db: D1Database,
   nuevos: readonly ConcursoGuardado[],
@@ -53,7 +54,7 @@ export async function encolarNuevos(
     }
     const privado = mensajeConcurso(concurso, 'privado', opciones.botUsername);
     for (const s of suscriptores) {
-      if (s.filtros.length === 0 || coincide(s.filtros, concurso)) {
+      if (s.instituciones === null || coincideInstitucion(s.instituciones, concurso)) {
         sentencias.push(insertarEnvio(db, s.chatId, privado, concurso.id, ahora));
       }
     }
@@ -66,14 +67,17 @@ export async function encolarNuevos(
 async function suscriptoresActivos(db: D1Database): Promise<Suscriptor[]> {
   const [suscriptores, filtros] = await db.batch<Record<string, unknown>>([
     db.prepare('SELECT chat_id, modo FROM suscriptores WHERE pausado = 0'),
-    db.prepare('SELECT f.chat_id, f.tipo, f.valor FROM filtros f JOIN suscriptores s USING (chat_id) WHERE s.pausado = 0'),
+    db.prepare(
+      `SELECT f.chat_id, f.valor FROM filtros f JOIN suscriptores s USING (chat_id)
+       WHERE s.pausado = 0 AND s.modo = 'filtros' AND f.tipo = 'institucion'`,
+    ),
   ]);
   const porChat = new Map<number, Suscriptor>();
   for (const fila of (suscriptores?.results ?? []) as { chat_id: number; modo: string }[]) {
-    porChat.set(fila.chat_id, { chatId: fila.chat_id, filtros: [] });
+    porChat.set(fila.chat_id, { chatId: fila.chat_id, instituciones: fila.modo === 'filtros' ? new Set() : null });
   }
-  for (const fila of (filtros?.results ?? []) as { chat_id: number; tipo: TipoFiltro; valor: string }[]) {
-    porChat.get(fila.chat_id)?.filtros.push({ tipo: fila.tipo, valor: fila.valor });
+  for (const fila of (filtros?.results ?? []) as { chat_id: number; valor: string }[]) {
+    porChat.get(fila.chat_id)?.instituciones?.add(fila.valor);
   }
   return [...porChat.values()];
 }

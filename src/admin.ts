@@ -68,7 +68,7 @@ async function registrarWebhook(env: Env, telegram: Telegram, origen: string): P
   });
   await telegram.llamar('setMyDescription', {
     description:
-      'Te aviso cada concurso público nuevo publicado en Paraguay Concursa, con filtros opcionales por palabra o institución. ' +
+      'Te aviso cada concurso público nuevo publicado en Paraguay Concursa, con la opción de elegir instituciones. ' +
       `${AVISO_INDEPENDENCIA} Fuente Paraguay Concursa (MEF).`,
   });
   const yo = await telegram.llamar<{ username?: string }>('getMe', {});

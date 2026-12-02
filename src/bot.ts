@@ -1,35 +1,34 @@
 /**
  * Comandos y botones del bot de Telegram. Solo atiende chats privados.
  * Las respuestas salen directo (no por la cola) porque son interactivas.
+ *
+ * Cada persona elige qué avisos recibe: todos los concursos nuevos, solo los de
+ * las instituciones que marque, o ninguno. Además puede seguir concursos puntuales.
  */
 
 import { darDeBaja } from './deliver';
 import { AVISO_INDEPENDENCIA, CALLBACK_DEJAR, CALLBACK_SEGUIR, type Teclado, escapar, fechaLegible } from './format';
 import { normalizar } from './match';
-import { type Telegram, enviarMensaje } from './telegram';
+import { PORTAL_URL } from './source';
+import { type Telegram, TelegramError, enviarMensaje } from './telegram';
 
-export const MAX_FILTROS = 15;
+export const MAX_INSTITUCIONES = 30;
 export const MAX_SEGUIMIENTOS = 50;
-export const MAX_INSTITUCIONES = 8;
-const MIN_PALABRA = 2;
-const MAX_PALABRA = 40;
+export const POR_PAGINA = 10;
 const REPO_URL = 'https://github.com/alexisdickpy/concursos-py';
 
+const CALLBACK_MODO = 'modo:';
 const CALLBACK_INSTITUCION = 'inst:';
-const CALLBACK_QUITAR = 'quitar:';
+const CALLBACK_PAGINA = 'pag:';
+const CALLBACK_LISTO = 'listo';
 
+export type Modo = 'todos' | 'instituciones' | 'ninguno';
+
+/** Menú corto. /instituciones, /privacidad y /baja siguen funcionando y se explican en /ayuda. */
 export const COMANDOS: readonly { command: string; description: string }[] = [
-  { command: 'start', description: 'Suscribirme a los avisos' },
-  { command: 'palabra', description: 'Recibir solo concursos con una palabra' },
-  { command: 'institucion', description: 'Elegir una institución' },
-  { command: 'filtros', description: 'Ver y quitar mis filtros' },
-  { command: 'todos', description: 'Volver a recibir todos los concursos' },
+  { command: 'avisos', description: 'Elegir qué avisos recibir' },
   { command: 'siguiendo', description: 'Concursos que sigo' },
-  { command: 'pausa', description: 'Pausar los avisos' },
-  { command: 'reanudar', description: 'Retomar los avisos' },
-  { command: 'baja', description: 'Borrar todos mis datos' },
-  { command: 'privacidad', description: 'Qué datos se guardan' },
-  { command: 'ayuda', description: 'Cómo usar el bot' },
+  { command: 'ayuda', description: 'Ayuda, privacidad y baja' },
 ];
 
 // Tipos mínimos de la Bot API que usa el bot.
@@ -66,29 +65,27 @@ export interface Conversacion {
   readonly chatId: number;
   readonly ahora: string;
   responder(texto: string, botones?: Teclado | null): Promise<void>;
+  /** Reemplaza el mensaje del botón tocado; si no hay, envía uno nuevo. */
+  actualizar(texto: string, botones?: Teclado | null): Promise<void>;
 }
+
+const ENLACE_PORTAL = `<a href="${PORTAL_URL}">Paraguay Concursa</a>`;
 
 const TEXTOS = {
   bienvenida: [
     '<b>Hola. Soy el bot de Concursos PY.</b>',
     '',
-    'Te aviso cada concurso público nuevo que se publica en Paraguay Concursa. Por ahora vas a recibir todos.',
+    `Te aviso cada concurso público nuevo que se publica en ${ENLACE_PORTAL}. Por ahora vas a recibir todos.`,
     '',
-    'Si preferís solo algunos, usá /palabra o /institucion. Con /ayuda ves todo lo que podés hacer.',
-    '',
-    AVISO_INDEPENDENCIA,
+    'Elegí abajo qué avisos querés recibir. Podés cambiarlo cuando quieras con /avisos.',
   ].join('\n'),
-  yaSuscripto: 'Ya estás suscripto. Con /ayuda ves todo lo que podés hacer.',
   ayuda: [
     '<b>Concursos PY</b>',
-    'Te aviso los concursos públicos nuevos de Paraguay Concursa.',
+    `Te aviso los concursos públicos nuevos de ${ENLACE_PORTAL}.`,
     '',
-    '/palabra <i>texto</i> · recibir solo los que contengan esa palabra',
-    '/institucion <i>nombre</i> · elegir una institución',
-    '/filtros · ver y quitar tus filtros',
-    '/todos · volver a recibir todo',
+    '/avisos · elegir entre todos, por institución o ninguno',
+    '/instituciones · marcar las instituciones que te interesan',
     '/siguiendo · concursos que seguís',
-    '/pausa y /reanudar · pausar o retomar los avisos',
     '/baja · borrar todos tus datos',
     '/privacidad · qué datos se guardan',
     '',
@@ -99,27 +96,21 @@ const TEXTOS = {
   privacidad: [
     '<b>Privacidad</b>',
     '',
-    'Guardo solo lo necesario para avisarte. El identificador de este chat, los filtros que elegís y los concursos que seguís. No guardo tu nombre, tu número ni tus mensajes.',
+    'Guardo solo lo necesario para avisarte. El identificador de este chat, las instituciones que elegís y los concursos que seguís. No guardo tu nombre, tu número ni tus mensajes.',
     '',
     'Con /baja borro todo al instante. Si bloqueás el bot, también borro todo.',
     '',
     `El código es abierto y se puede revisar en ${REPO_URL}`,
   ].join('\n'),
-  noSuscripto: 'Todavía no estás suscripto. Escribí /start para empezar.',
   noEntendi: 'No entendí. Escribí /ayuda para ver los comandos.',
-  usoPalabra: 'Escribí la palabra después del comando. Por ejemplo <code>/palabra informática</code>',
-  usoInstitucion: 'Escribí parte del nombre o la sigla después del comando. Por ejemplo <code>/institucion salud</code>',
-  palabraInvalida: `La palabra tiene que tener entre ${MIN_PALABRA} y ${MAX_PALABRA} letras o números.`,
-  limiteFiltros: `Llegaste al máximo de ${MAX_FILTROS} filtros. Quitá alguno con /filtros.`,
-  todos: 'Listo. Vas a recibir todos los concursos nuevos.',
-  pausa: 'Pausé tus avisos. Escribí /reanudar cuando quieras volver a recibirlos.',
-  reanudar: 'Listo. Vuelvo a enviarte avisos.',
-  baja: 'Listo. Borré tu suscripción, tus filtros y tus seguimientos. Si querés volver, escribí /start.',
+  baja: 'Listo. Borré tu suscripción, tus instituciones y tus seguimientos. Si querés volver, escribí /start.',
   sinSeguimientos: 'No seguís ningún concurso. En cada aviso podés tocar <b>Seguir este concurso</b>.',
   limiteSeguimientos: `Llegaste al máximo de ${MAX_SEGUIMIENTOS} concursos seguidos. Dejá alguno con /siguiendo.`,
+  limiteInstituciones: `Llegaste al máximo de ${MAX_INSTITUCIONES} instituciones`,
   concursoInexistente: 'No encontré ese concurso.',
   seguir: 'Listo. Te aviso las prórrogas y los cambios de estado de este concurso.',
   dejar: 'Dejaste de seguir este concurso.',
+  sinInstituciones: 'Todavía no hay instituciones cargadas. Probá de nuevo más tarde.',
 } as const;
 
 export async function atenderUpdate(update: Update, contexto: ContextoBot): Promise<void> {
@@ -135,27 +126,46 @@ export async function atenderUpdate(update: Update, contexto: ContextoBot): Prom
 
   if (update.callback_query) {
     const consulta = update.callback_query;
-    const chat = consulta.message?.chat;
-    if (!chat || chat.type !== 'private') {
+    const mensaje = consulta.message;
+    if (!mensaje || mensaje.chat.type !== 'private') {
       await contexto.telegram.llamar('answerCallbackQuery', { callback_query_id: consulta.id });
       return;
     }
-    await atenderBoton(conversacion(contexto, chat.id, ahora), consulta);
+    await atenderBoton(conversacion(contexto, mensaje.chat.id, ahora, mensaje.message_id), consulta);
     return;
   }
 
   const mensaje = update.message;
   if (!mensaje || mensaje.chat.type !== 'private' || typeof mensaje.text !== 'string') return;
-  await atenderTexto(conversacion(contexto, mensaje.chat.id, ahora), mensaje.text);
+  await atenderTexto(conversacion(contexto, mensaje.chat.id, ahora, null), mensaje.text);
 }
 
-function conversacion(contexto: ContextoBot, chatId: number, ahora: string): Conversacion {
+function conversacion(contexto: ContextoBot, chatId: number, ahora: string, mensajeId: number | null): Conversacion {
+  const responder = (texto: string, botones: Teclado | null = null) =>
+    enviarMensaje(contexto.telegram, chatId, texto, botones);
   return {
     db: contexto.db,
     telegram: contexto.telegram,
     chatId,
     ahora,
-    responder: (texto, botones = null) => enviarMensaje(contexto.telegram, chatId, texto, botones),
+    responder,
+    async actualizar(texto, botones = null) {
+      if (mensajeId === null) return responder(texto, botones);
+      try {
+        await contexto.telegram.llamar('editMessageText', {
+          chat_id: chatId,
+          message_id: mensajeId,
+          text: texto,
+          parse_mode: 'HTML',
+          link_preview_options: { is_disabled: true },
+          reply_markup: { inline_keyboard: botones ?? [] },
+        });
+      } catch (error) {
+        // Tocar dos veces el mismo botón no cambia el mensaje; no es un error.
+        if (error instanceof TelegramError && /message is not modified/i.test(error.descripcion)) return;
+        throw error;
+      }
+    },
   };
 }
 
@@ -173,20 +183,14 @@ async function atenderTexto(c: Conversacion, texto: string): Promise<void> {
   switch (comando) {
     case 'start':
       return comandoStart(c, argumento);
-    case 'palabra':
-      return comandoPalabra(c, argumento);
-    case 'institucion':
-      return comandoInstitucion(c, argumento);
-    case 'filtros':
-      return comandoFiltros(c);
-    case 'todos':
-      return comandoTodos(c);
+    case 'avisos':
+      await asegurarSuscriptor(c);
+      return mostrarAvisos(c, 'responder');
+    case 'instituciones':
+      await asegurarSuscriptor(c);
+      return mostrarInstituciones(c, 0, 'responder');
     case 'siguiendo':
       return comandoSiguiendo(c);
-    case 'pausa':
-      return cambiarPausa(c, true);
-    case 'reanudar':
-      return cambiarPausa(c, false);
     case 'baja':
       await c.db.batch(darDeBaja(c.db, c.chatId));
       return c.responder(TEXTOS.baja);
@@ -209,10 +213,6 @@ export async function asegurarSuscriptor(c: Conversacion): Promise<boolean> {
   return resultado.meta.changes > 0;
 }
 
-async function estaSuscripto(c: Conversacion): Promise<boolean> {
-  return (await c.db.prepare('SELECT 1 AS si FROM suscriptores WHERE chat_id = ?').bind(c.chatId).first('si')) !== null;
-}
-
 /** Enlace profundo desde el canal: `t.me/<bot>?start=seguir_<id>`. */
 const CARGA_SEGUIR = /^seguir_(\d{1,12})$/;
 
@@ -224,51 +224,89 @@ async function comandoStart(c: Conversacion, carga: string): Promise<void> {
     const resultado = await seguirConcurso(c, id);
     const titulo = await c.db.prepare('SELECT titulo FROM concursos WHERE id = ?').bind(id).first<string>('titulo');
     const detalle = resultado === TEXTOS.seguir && titulo ? `\n\n<b>${escapar(titulo)}</b>\nID ${id}` : '';
-    const extra = nuevo ? '\n\nTambién te voy a avisar cada concurso nuevo. Con /ayuda ves cómo filtrar o pausar.' : '';
+    const extra = nuevo ? '\n\nTambién te voy a avisar cada concurso nuevo. Con /avisos elegís qué recibir.' : '';
     return c.responder(`${resultado}${detalle}${extra}`);
   }
-  if (nuevo) return c.responder(TEXTOS.bienvenida);
-  await c.db.prepare('UPDATE suscriptores SET pausado = 0 WHERE chat_id = ?').bind(c.chatId).run();
-  return c.responder(TEXTOS.yaSuscripto);
+  if (nuevo) return c.responder(TEXTOS.bienvenida, botonesModo('todos'));
+  return mostrarAvisos(c, 'responder');
 }
 
-async function cambiarPausa(c: Conversacion, pausado: boolean): Promise<void> {
-  if (!(await estaSuscripto(c))) return c.responder(TEXTOS.noSuscripto);
-  await c.db.prepare('UPDATE suscriptores SET pausado = ? WHERE chat_id = ?').bind(pausado ? 1 : 0, c.chatId).run();
-  return c.responder(pausado ? TEXTOS.pausa : TEXTOS.reanudar);
+// Modo de avisos
+
+interface EstadoSuscriptor {
+  readonly modo: Modo;
+  readonly instituciones: number;
 }
 
-// Filtros
-
-interface FilaFiltro {
-  id: number;
-  tipo: 'palabra' | 'institucion';
-  etiqueta: string;
-}
-
-async function contarFiltros(c: Conversacion): Promise<number> {
-  return (await c.db.prepare('SELECT COUNT(*) AS n FROM filtros WHERE chat_id = ?').bind(c.chatId).first<number>('n')) ?? 0;
-}
-
-async function agregarFiltro(c: Conversacion, tipo: FilaFiltro['tipo'], valor: string, etiqueta: string): Promise<void> {
-  await asegurarSuscriptor(c);
-  if ((await contarFiltros(c)) >= MAX_FILTROS) return c.responder(TEXTOS.limiteFiltros);
-  await c.db.batch([
-    c.db
-      .prepare('INSERT OR IGNORE INTO filtros (chat_id, tipo, valor, etiqueta) VALUES (?, ?, ?, ?)')
-      .bind(c.chatId, tipo, valor, etiqueta),
-    c.db.prepare("UPDATE suscriptores SET modo = 'filtros' WHERE chat_id = ?").bind(c.chatId),
+async function leerEstado(c: Conversacion): Promise<EstadoSuscriptor> {
+  const [suscriptor, cantidad] = await c.db.batch<Record<string, unknown>>([
+    c.db.prepare('SELECT modo, pausado FROM suscriptores WHERE chat_id = ?').bind(c.chatId),
+    c.db.prepare("SELECT COUNT(*) AS n FROM filtros WHERE chat_id = ? AND tipo = 'institucion'").bind(c.chatId),
   ]);
-  const { texto, botones } = await vistaFiltros(c);
-  return c.responder(`Listo. Vas a recibir solo los concursos que coincidan con alguno de tus filtros.\n\n${texto}`, botones);
+  const fila = suscriptor?.results[0] as { modo: string; pausado: number } | undefined;
+  const instituciones = Number((cantidad?.results[0] as { n: number } | undefined)?.n ?? 0);
+  if (!fila || fila.pausado === 1) return { modo: 'ninguno', instituciones };
+  return { modo: fila.modo === 'filtros' ? 'instituciones' : 'todos', instituciones };
 }
 
-async function comandoPalabra(c: Conversacion, argumento: string): Promise<void> {
-  if (!argumento) return c.responder(TEXTOS.usoPalabra);
-  const valor = normalizar(argumento);
-  if (valor.length < MIN_PALABRA || valor.length > MAX_PALABRA) return c.responder(TEXTOS.palabraInvalida);
-  return agregarFiltro(c, 'palabra', valor, argumento.replace(/\s+/g, ' ').slice(0, MAX_PALABRA));
+async function guardarModo(c: Conversacion, modo: Modo): Promise<void> {
+  const columnas: Record<Modo, [string, number]> = {
+    todos: ['todos', 0],
+    instituciones: ['filtros', 0],
+    ninguno: ['todos', 1],
+  };
+  const [valor, pausado] = columnas[modo];
+  await c.db
+    .prepare('UPDATE suscriptores SET modo = ?, pausado = ? WHERE chat_id = ?')
+    .bind(valor, pausado, c.chatId)
+    .run();
 }
+
+function botonesModo(actual: Modo): Teclado {
+  const opcion = (modo: Modo, texto: string) => [
+    { text: `${actual === modo ? '✅ ' : ''}${texto}`, callback_data: `${CALLBACK_MODO}${modo}` },
+  ];
+  return [opcion('todos', 'Todos los concursos'), opcion('instituciones', 'Por institución'), opcion('ninguno', 'Ninguno')];
+}
+
+function describirEstado(estado: EstadoSuscriptor): string {
+  switch (estado.modo) {
+    case 'todos':
+      return 'Ahora recibís <b>todos</b> los concursos nuevos.';
+    case 'ninguno':
+      return 'Ahora <b>no recibís ningún aviso</b>.';
+    case 'instituciones':
+      if (estado.instituciones === 0) {
+        return 'Elegiste recibir por institución, pero <b>no marcaste ninguna</b>. Usá /instituciones.';
+      }
+      return `Ahora recibís solo los concursos de <b>${estado.instituciones} ${
+        estado.instituciones === 1 ? 'institución' : 'instituciones'
+      }</b>. Las cambiás con /instituciones.`;
+  }
+}
+
+async function mostrarAvisos(c: Conversacion, forma: 'responder' | 'actualizar'): Promise<void> {
+  const estado = await leerEstado(c);
+  const texto = `<b>Tus avisos</b>\n\n${describirEstado(estado)}\n\nElegí una opción.`;
+  return c[forma](texto, botonesModo(estado.modo));
+}
+
+async function elegirModo(c: Conversacion, modo: string): Promise<string> {
+  await asegurarSuscriptor(c);
+  if (modo === 'todos' || modo === 'ninguno') {
+    await guardarModo(c, modo);
+    await mostrarAvisos(c, 'actualizar');
+    return modo === 'todos' ? 'Vas a recibir todos los concursos' : 'No vas a recibir avisos';
+  }
+  if (modo === 'instituciones') {
+    await guardarModo(c, 'instituciones');
+    await mostrarInstituciones(c, 0, 'actualizar');
+    return 'Marcá las instituciones que te interesan';
+  }
+  return 'Opción no disponible';
+}
+
+// Instituciones
 
 /** Identificador corto y estable de una institución para usar en botones (máximo 64 bytes). */
 export function claveInstitucion(nombre: string): string {
@@ -280,83 +318,91 @@ export function claveInstitucion(nombre: string): string {
   return (hash >>> 0).toString(36);
 }
 
-async function instituciones(c: Conversacion): Promise<string[]> {
-  const filas = await c.db.prepare('SELECT DISTINCT institucion FROM concursos ORDER BY institucion').all<{ institucion: string }>();
-  return filas.results.map((f) => f.institucion);
+async function listaInstituciones(c: Conversacion): Promise<string[]> {
+  const filas = await c.db
+    .prepare('SELECT DISTINCT institucion FROM concursos ORDER BY institucion')
+    .all<{ institucion: string }>();
+  // Varios nombres pueden normalizarse igual (por ejemplo, con y sin tilde); se muestra uno.
+  const vistos = new Set<string>();
+  return filas.results
+    .map((f) => f.institucion)
+    .filter((nombre) => {
+      const clave = normalizar(nombre);
+      if (vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    });
 }
 
-export function buscarInstituciones(todas: readonly string[], consulta: string): string[] {
-  const buscadas = normalizar(consulta).split(' ').filter(Boolean);
-  if (buscadas.length === 0) return [];
-  return todas.filter((nombre) => {
-    const palabras = normalizar(nombre).split(' ');
-    return buscadas.every((b) => palabras.some((p) => p.startsWith(b)));
-  });
-}
-
-async function comandoInstitucion(c: Conversacion, argumento: string): Promise<void> {
-  if (!argumento) return c.responder(TEXTOS.usoInstitucion);
-  const encontradas = buscarInstituciones(await instituciones(c), argumento);
-  if (encontradas.length === 0) {
-    return c.responder(
-      `No encontré instituciones con <b>${escapar(argumento)}</b> entre los concursos publicados. Probá con otra palabra o con la sigla.`,
-    );
-  }
-  const botones = encontradas
-    .slice(0, MAX_INSTITUCIONES)
-    .map((nombre) => [{ text: nombre, callback_data: `${CALLBACK_INSTITUCION}${claveInstitucion(nombre)}` }]);
-  const extra =
-    encontradas.length > MAX_INSTITUCIONES
-      ? `\n\nHay ${encontradas.length} resultados y muestro ${MAX_INSTITUCIONES}. Si no está la que buscás, escribí un nombre más preciso.`
-      : '';
-  return c.responder(`Elegí la institución.${extra}`, botones);
-}
-
-async function elegirInstitucion(c: Conversacion, clave: string): Promise<string> {
-  const nombre = (await instituciones(c)).find((n) => claveInstitucion(n) === clave);
-  if (!nombre) return 'No encontré esa institución. Buscala de nuevo con /institucion.';
-  await agregarFiltro(c, 'institucion', normalizar(nombre), nombre);
-  return 'Filtro agregado';
-}
-
-async function vistaFiltros(c: Conversacion): Promise<{ texto: string; botones: Teclado | null }> {
-  const filtros = await c.db
-    .prepare('SELECT id, tipo, etiqueta FROM filtros WHERE chat_id = ? ORDER BY id')
+async function elegidas(c: Conversacion): Promise<Set<string>> {
+  const filas = await c.db
+    .prepare("SELECT valor FROM filtros WHERE chat_id = ? AND tipo = 'institucion'")
     .bind(c.chatId)
-    .all<FilaFiltro>();
-  if (filtros.results.length === 0) {
-    return { texto: 'No tenés filtros. Recibís todos los concursos nuevos.', botones: null };
-  }
-  const lineas = filtros.results.map((f) => `• ${f.tipo === 'palabra' ? 'Palabra' : 'Institución'} <b>${escapar(f.etiqueta)}</b>`);
-  const botones = filtros.results.map((f) => [
-    { text: `Quitar ${f.etiqueta}`.slice(0, 60), callback_data: `${CALLBACK_QUITAR}${f.id}` },
+    .all<{ valor: string }>();
+  return new Set(filas.results.map((f) => f.valor));
+}
+
+export function totalPaginas(cantidad: number): number {
+  return Math.max(1, Math.ceil(cantidad / POR_PAGINA));
+}
+
+async function mostrarInstituciones(c: Conversacion, pagina: number, forma: 'responder' | 'actualizar'): Promise<void> {
+  const todas = await listaInstituciones(c);
+  if (todas.length === 0) return c[forma](TEXTOS.sinInstituciones);
+  const marcadas = await elegidas(c);
+  const paginas = totalPaginas(todas.length);
+  const actual = Math.min(Math.max(pagina, 0), paginas - 1);
+  const visibles = todas.slice(actual * POR_PAGINA, (actual + 1) * POR_PAGINA);
+
+  const botones: { text: string; callback_data: string }[][] = visibles.map((nombre) => [
+    {
+      text: `${marcadas.has(normalizar(nombre)) ? '✅ ' : ''}${nombre}`,
+      callback_data: `${CALLBACK_INSTITUCION}${claveInstitucion(nombre)}:${actual}`,
+    },
   ]);
-  return { texto: `<b>Tus filtros</b>\n${lineas.join('\n')}\n\nCon /todos volvés a recibir todo.`, botones };
+  const navegacion: { text: string; callback_data: string }[] = [];
+  if (actual > 0) navegacion.push({ text: '« Anterior', callback_data: `${CALLBACK_PAGINA}${actual - 1}` });
+  if (actual < paginas - 1) navegacion.push({ text: 'Siguiente »', callback_data: `${CALLBACK_PAGINA}${actual + 1}` });
+  if (navegacion.length > 0) botones.push(navegacion);
+  botones.push([{ text: 'Listo', callback_data: CALLBACK_LISTO }]);
+
+  const texto = [
+    '<b>Elegí las instituciones</b>',
+    '',
+    'Tocá una para marcarla o desmarcarla. Vas a recibir los concursos de las que tengan ✅.',
+    '',
+    `Marcadas ${marcadas.size} · Página ${actual + 1} de ${paginas}`,
+  ].join('\n');
+  return c[forma](texto, botones);
 }
 
-async function comandoFiltros(c: Conversacion): Promise<void> {
-  if (!(await estaSuscripto(c))) return c.responder(TEXTOS.noSuscripto);
-  const { texto, botones } = await vistaFiltros(c);
-  return c.responder(texto, botones);
-}
-
-async function comandoTodos(c: Conversacion): Promise<void> {
+async function alternarInstitucion(c: Conversacion, datos: string): Promise<string> {
+  const [clave, paginaTexto] = datos.split(':');
+  const pagina = Number(paginaTexto) || 0;
+  const nombre = (await listaInstituciones(c)).find((n) => claveInstitucion(n) === clave);
+  if (!nombre) return 'No encontré esa institución';
   await asegurarSuscriptor(c);
-  await c.db.batch([
-    c.db.prepare('DELETE FROM filtros WHERE chat_id = ?').bind(c.chatId),
-    c.db.prepare("UPDATE suscriptores SET modo = 'todos' WHERE chat_id = ?").bind(c.chatId),
-  ]);
-  return c.responder(TEXTOS.todos);
-}
+  const valor = normalizar(nombre);
+  const marcadas = await elegidas(c);
 
-async function quitarFiltro(c: Conversacion, id: number): Promise<string> {
-  await c.db.prepare('DELETE FROM filtros WHERE id = ? AND chat_id = ?').bind(id, c.chatId).run();
-  if ((await contarFiltros(c)) === 0) {
-    await c.db.prepare("UPDATE suscriptores SET modo = 'todos' WHERE chat_id = ?").bind(c.chatId).run();
+  let aviso: string;
+  if (marcadas.has(valor)) {
+    await c.db
+      .prepare("DELETE FROM filtros WHERE chat_id = ? AND tipo = 'institucion' AND valor = ?")
+      .bind(c.chatId, valor)
+      .run();
+    aviso = 'Institución quitada';
+  } else {
+    if (marcadas.size >= MAX_INSTITUCIONES) return TEXTOS.limiteInstituciones;
+    await c.db
+      .prepare("INSERT OR IGNORE INTO filtros (chat_id, tipo, valor, etiqueta) VALUES (?, 'institucion', ?, ?)")
+      .bind(c.chatId, valor, nombre)
+      .run();
+    aviso = 'Institución agregada';
   }
-  const { texto, botones } = await vistaFiltros(c);
-  await c.responder(texto, botones);
-  return 'Filtro quitado';
+  await guardarModo(c, 'instituciones');
+  await mostrarInstituciones(c, pagina, 'actualizar');
+  return aviso;
 }
 
 // Seguimientos
@@ -405,14 +451,23 @@ async function atenderBoton(c: Conversacion, consulta: CallbackQuery): Promise<v
     aviso = await conId(datos, CALLBACK_SEGUIR, (id) => seguirConcurso(c, id));
   } else if (datos.startsWith(CALLBACK_DEJAR)) {
     aviso = await conId(datos, CALLBACK_DEJAR, (id) => dejarDeSeguir(c, id));
-  } else if (datos.startsWith(CALLBACK_QUITAR)) {
-    aviso = await conId(datos, CALLBACK_QUITAR, (id) => quitarFiltro(c, id));
+  } else if (datos.startsWith(CALLBACK_MODO)) {
+    aviso = await elegirModo(c, datos.slice(CALLBACK_MODO.length));
   } else if (datos.startsWith(CALLBACK_INSTITUCION)) {
-    aviso = await elegirInstitucion(c, datos.slice(CALLBACK_INSTITUCION.length));
+    aviso = await alternarInstitucion(c, datos.slice(CALLBACK_INSTITUCION.length));
+  } else if (datos.startsWith(CALLBACK_PAGINA)) {
+    await mostrarInstituciones(c, Number(datos.slice(CALLBACK_PAGINA.length)) || 0, 'actualizar');
+    aviso = '';
+  } else if (datos === CALLBACK_LISTO) {
+    await mostrarAvisos(c, 'actualizar');
+    aviso = 'Listo';
   } else {
     aviso = 'Opción no disponible';
   }
-  await c.telegram.llamar('answerCallbackQuery', { callback_query_id: consulta.id, text: quitarEtiquetas(aviso) });
+  await c.telegram.llamar('answerCallbackQuery', {
+    callback_query_id: consulta.id,
+    ...(aviso ? { text: quitarEtiquetas(aviso) } : {}),
+  });
 }
 
 async function conId(datos: string, prefijo: string, accion: (id: number) => Promise<string>): Promise<string> {

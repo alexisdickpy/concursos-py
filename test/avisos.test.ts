@@ -12,7 +12,7 @@ describe('encolarNuevos', () => {
     const economia = concurso(2, { titulo: 'ANALISTA', institucion: 'MINISTERIO DE ECONOMÍA (MEF)' });
     await guardarConcursos(db, [salud, economia]);
     await suscribir(db, 10);
-    await suscribir(db, 11, { filtros: [{ tipo: 'palabra', valor: 'medico' }] });
+    await suscribir(db, 11, { filtros: [{ tipo: 'institucion', valor: 'ministerio de salud mspbs' }] });
     await suscribir(db, 12, { filtros: [{ tipo: 'institucion', valor: 'ministerio de economia mef' }] });
     await suscribir(db, 13, { pausado: true });
 
@@ -42,5 +42,15 @@ describe('encolarNuevos', () => {
   it('no hace nada sin concursos nuevos', async () => {
     const { db } = crearBase();
     expect(await encolarNuevos(db, [], opciones)).toBe(0);
+  });
+});
+
+describe('modo por institución sin instituciones marcadas', () => {
+  it('no recibe concursos nuevos', async () => {
+    const { db, d1 } = crearBase();
+    await guardarConcursos(db, [concurso(1)]);
+    await db.prepare("INSERT INTO suscriptores (chat_id, modo, pausado, created_at) VALUES (20, 'filtros', 0, 'x')").run();
+    await encolarNuevos(db, [concurso(1)], { ...opciones, canal: '' });
+    expect(d1.filas('SELECT COUNT(*) AS n FROM envios')).toEqual([{ n: 0 }]);
   });
 });
