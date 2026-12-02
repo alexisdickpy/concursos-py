@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo JavaScript sin tipos
+import { camposDelBot, validarTextos } from '../scripts/validar-textos.mjs';
 import { TEXTOS, rellenar } from '../src/textos';
 
 describe('textos', () => {
@@ -26,5 +30,19 @@ describe('textos', () => {
     for (const clave of ['menuAvisos', 'menuSiguiendo', 'menuAyuda'] as const) {
       expect(TEXTOS[clave].length, clave).toBeLessThanOrEqual(256);
     }
+  });
+
+  it('el validador acepta los textos actuales y coincide con Pages CMS', () => {
+    const campos = camposDelBot(readFileSync(fileURLToPath(new URL('../.pages.yml', import.meta.url)), 'utf8'));
+    expect([...campos].sort()).toEqual(Object.keys(TEXTOS).sort());
+    expect(validarTextos(TEXTOS, campos)).toEqual([]);
+  });
+
+  it('el validador marca textos faltantes, vacíos, mal cerrados o largos', () => {
+    const problemas = validarTextos(
+      { ayuda: '<b>Hola', listo: ' ', descripcionCorta: 'x'.repeat(121), extra: 'a' },
+      ['ayuda', 'listo', 'descripcionCorta', 'menuAyuda'],
+    );
+    expect(problemas).toHaveLength(5);
   });
 });

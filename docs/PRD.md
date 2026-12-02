@@ -22,7 +22,7 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
   - **Por institución**: lista de instituciones con botones, en orden alfabético y de a 10 por página. Se marcan y desmarcan varias (hasta 30). Recibe solo los concursos de las marcadas; si no marca ninguna, sigue recibiendo todos.
   - **Ninguno**: no recibe ningún aviso, tampoco de los concursos que sigue.
 - "Seguir este concurso" (botón en cada aviso): avisa prórrogas (cambio de fechas) y cambios de estado de ese concurso. `/siguiendo` lista y permite dejar de seguir.
-- Menú corto: **Mis avisos**, **Concursos que sigo** y **Ayuda**. La ayuda es breve y tiene botones **Privacidad** y **Borrar mis datos** (pide confirmación y borra todo). Los textos están en `src/textos.ts`.
+- Menú corto: **Mis avisos**, **Concursos que sigo** y **Ayuda**. La ayuda es breve y tiene botones **Privacidad** y **Borrar mis datos** (pide confirmación y borra todo). Los textos están en `src/textos.json`, editables con Pages CMS.
 - Solo responde en chats privados. En grupos y canales no lee mensajes.
 - Si alguien bloquea el bot, se lo da de baja automáticamente.
 
