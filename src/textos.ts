@@ -95,7 +95,7 @@ Guardo solo lo necesario para avisarte. El identificador de este chat, las insti
 
 Si borrás tus datos o bloqueás el bot, borro todo al instante.
 
-El código es abierto y se puede revisar en https://github.com/alexisdickpy/concursos-py`,
+El código es abierto y se puede revisar en https://github.com/concursospy/concursos-py`,
 
   // ─── Borrar mis datos ───
   bajaConfirmar: `¿Seguro que querés borrar tus datos? Vas a dejar de recibir avisos y se borran tus instituciones y los concursos que seguís.`,
