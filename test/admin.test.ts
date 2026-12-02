@@ -85,6 +85,7 @@ describe('/admin/webhook', () => {
       secret_token: 'secreto-de-prueba',
     });
     expect(telegram.llamadas[1]?.parametros['commands']).toEqual(COMANDOS);
+    expect(telegram.llamadas[3]?.parametros['description']).toContain('(https://paraguayconcursa.mef.gov.py)');
     expect(await leerMeta(env.DB, 'bot_username')).toBe('ConcursosPYBot');
   });
 });
