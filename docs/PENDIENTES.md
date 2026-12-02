@@ -4,7 +4,9 @@ Lo que solo puede hacer quien administra el proyecto, porque usa cuentas propias
 
 > Nunca pegues el token del bot ni los otros secretos en un chat, en una issue o en el repositorio. Solo van en los paneles indicados.
 
-## 1. Telegram (issue #13)
+## 1. Telegram (issue #13) · hecho
+
+Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y `web/config.js`.
 
 1. En Telegram, abrí **@BotFather** y escribí `/newbot`.
 2. Nombre `Concursos PY`. Usuario `ConcursosPYBot` (si está ocupado, otro que termine en `bot`).
@@ -39,7 +41,7 @@ Lo que solo puede hacer quien administra el proyecto, porque usa cuentas propias
 ## 3. GitHub Pages y lanzamiento (issue #15)
 
 1. En GitHub, **Settings → Pages → Source: GitHub Actions**.
-2. Editá `web/config.js` y completá `api` (dirección del Worker), `canal` (`https://t.me/ConcursosPY`) y `bot` (`https://t.me/ConcursosPYBot`). Si querés logo en la web, subí la imagen como `web/logo.png`. (O pasale los enlaces al agente.)
+2. Editá `web/config.js` y completá `api` con la dirección del Worker (el canal y el bot ya están). Si querés logo en la web, subí la imagen como `web/logo.png`. (O pasale los enlaces al agente.)
 3. **Actions → Publicar web → Run workflow**. La web queda en `https://alexisdickpy.github.io/concursos-py/`.
 4. **Actions → Administrar → Run workflow** con `publicar-abiertos`. Publica en el canal los concursos abiertos, de a 15 por minuto. Solo se puede hacer una vez.
 5. Compartí los enlaces del canal, del bot y de la web. Pedile al agente que los agregue al README.

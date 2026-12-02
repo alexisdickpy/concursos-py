@@ -14,7 +14,7 @@
 - F3-02 lista: web en `web/` (enlaces en `web/config.js`) y workflow `pages.yml`, que publica solo cuando Pages esté activo.
 - F3-03 lista: README final, `SECURITY.md` y `docs/PRIVACIDAD.md`.
 - F4-01 lista: guía en `docs/PENDIENTES.md`, flujo `Administrar` en Actions y prueba local con `wrangler dev` y `DRY_RUN`. Corregido `src/index.ts`, que exportaba constantes que Cloudflare rechaza.
-- Todo lo autónomo está terminado. Faltan #13, #14 y #15, que requieren las cuentas del mantenedor.
+- Todo lo autónomo está terminado. #13 (Telegram) hecho por el mantenedor. Faltan #14 y #15.
 
 ## Siguiente
 
@@ -46,6 +46,7 @@ Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los 
 
 ## Registro
 
+- 02/12/2026 · Telegram creado por el mantenedor: bot `@ConcursosPYBot` y canal `@ConcursosPY`, cargados en `wrangler.jsonc` y `web/config.js`.
 - 01/12/2026 · F4-01 (#12): guía de despliegue, flujo Administrar y prueba local.
 - 01/12/2026 · F3-03 (#11): documentación pública.
 - 01/12/2026 · F3-02 (#10): web sobria y accesible con buscador, tabla, descargas y aviso legal.

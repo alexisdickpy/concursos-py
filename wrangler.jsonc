@@ -19,7 +19,7 @@
   ],
   "vars": {
     // Usuario del canal público, por ejemplo "@ConcursosPY". Vacío desactiva los avisos al canal.
-    "TELEGRAM_CHANNEL": "",
+    "TELEGRAM_CHANNEL": "@ConcursosPY",
     "DRY_RUN": "false"
   }
 }
