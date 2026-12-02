@@ -6,6 +6,8 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D24 | Menú del bot | Solo `/avisos`, `/siguiendo` y `/ayuda` en el menú. `/instituciones`, `/privacidad` y `/baja` siguen funcionando y se explican en `/ayuda` | Pedido del mantenedor: menos opciones |
+| D23 | Opciones de avisos | Tres opciones con botones: todos, por institución (lista paginada de a 10, varias, hasta 30) o ninguno (sin ningún aviso, igual que pausar). Se quita el filtro por palabra. La bienvenida enlaza al portal y no repite el aviso de independencia. Reemplaza en parte a D3 y D17 | Pedido del mantenedor (02/12/2026) |
 | D22 | Despliegue | Cloudflare Workers Builds conectado al repositorio aplica migraciones y despliega en cada cambio de `main` | El mantenedor no usa la terminal |
 | D21 | Administración | Flujo `Administrar` de GitHub Actions llama a las rutas `/admin/*` con el secreto `ADMIN_TOKEN` y la variable `WORKER_URL` | Acciones con un botón, sin terminal. El ID de la base D1 puede ir en `wrangler.jsonc`: no da acceso sin credenciales de la cuenta |
 | D20 | Logo en la web | La web muestra `web/logo.png` si existe; si no, solo el nombre. El agente no descarga el logo del portal | El mantenedor decide qué archivo subir (D6) |

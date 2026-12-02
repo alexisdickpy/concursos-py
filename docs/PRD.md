@@ -17,13 +17,12 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
 - El canal tiene un grupo de conversación vinculado (función nativa de Telegram) para comentar cada aviso. El bot no modera ni responde en grupos.
 
 ### 2.2 Bot de Telegram (avisos personales)
-- `/start`: suscribe y explica. **Por defecto la persona recibe todos los concursos nuevos.**
-- Filtros opcionales, sin listas largas:
-  - `/palabra <texto>`: coincide con palabras del cargo, el tipo o la institución, sin importar tildes ni mayúsculas.
-  - `/institucion <texto>`: busca entre las instituciones que ya publicaron concursos y muestra hasta 8 botones para elegir.
-  - Con al menos un filtro, recibe solo lo que coincide. `/todos` vuelve a recibir todo. `/filtros` lista los filtros y permite quitarlos con un toque.
+- `/start`: suscribe, enlaza a Paraguay Concursa y ofrece tres botones. **Por defecto la persona recibe todos los concursos nuevos.**
+  - **Todos los concursos.**
+  - **Por institución**: lista de instituciones con botones, en orden alfabético y de a 10 por página. Se marcan y desmarcan varias (hasta 30). Recibe solo los concursos de las marcadas.
+  - **Ninguno**: no recibe ningún aviso, tampoco de los concursos que sigue.
 - "Seguir este concurso" (botón en cada aviso): avisa prórrogas (cambio de fechas) y cambios de estado de ese concurso. `/siguiendo` lista y permite dejar de seguir.
-- `/pausa`, `/reanudar`, `/baja` (borra todo), `/privacidad`, `/ayuda`.
+- Menú corto: `/avisos`, `/siguiendo` y `/ayuda`. También funcionan `/instituciones`, `/privacidad` y `/baja` (borra todo), explicados en `/ayuda`.
 - Solo responde en chats privados. En grupos y canales no lee mensajes.
 - Si alguien bloquea el bot, se lo da de baja automáticamente.
 

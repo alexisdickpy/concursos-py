@@ -1,14 +1,6 @@
-/** Filtros por palabra e institución: sin tildes, sin mayúsculas y por comienzo de palabra. */
+/** Filtro por institución: compara el nombre completo sin tildes ni mayúsculas. */
 
 import type { Concurso } from './source';
-
-export type TipoFiltro = 'palabra' | 'institucion';
-
-export interface Filtro {
-  readonly tipo: TipoFiltro;
-  /** Valor ya normalizado con `normalizar`. */
-  readonly valor: string;
-}
 
 export function normalizar(texto: string): string {
   return texto
@@ -19,26 +11,7 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
-function palabras(texto: string): string[] {
-  const normalizado = normalizar(texto);
-  return normalizado === '' ? [] : normalizado.split(' ');
-}
-
-/** Cada palabra del filtro debe ser el comienzo de alguna palabra del cargo, el tipo o la institución. */
-export function coincidePalabra(valor: string, concurso: Concurso): boolean {
-  const buscadas = palabras(valor);
-  if (buscadas.length === 0) return false;
-  const disponibles = palabras(`${concurso.titulo} ${concurso.tipo} ${concurso.institucion}`);
-  return buscadas.every((buscada) => disponibles.some((p) => p.startsWith(buscada)));
-}
-
-export function coincideInstitucion(valor: string, concurso: Concurso): boolean {
-  return normalizar(concurso.institucion) === valor;
-}
-
-/** Con al menos un filtro, alcanza con que coincida uno. */
-export function coincide(filtros: readonly Filtro[], concurso: Concurso): boolean {
-  return filtros.some((f) =>
-    f.tipo === 'palabra' ? coincidePalabra(f.valor, concurso) : coincideInstitucion(f.valor, concurso),
-  );
+/** `instituciones` son nombres ya normalizados con `normalizar`. */
+export function coincideInstitucion(instituciones: ReadonlySet<string>, concurso: Concurso): boolean {
+  return instituciones.has(normalizar(concurso.institucion));
 }

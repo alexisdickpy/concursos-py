@@ -37,7 +37,7 @@ export async function guardarConcursos(db: D1Database, concursos: readonly Concu
 export async function suscribir(
   db: D1Database,
   chatId: number,
-  opciones: { pausado?: boolean; filtros?: { tipo: 'palabra' | 'institucion'; valor: string }[] } = {},
+  opciones: { pausado?: boolean; filtros?: { tipo: 'institucion'; valor: string }[] } = {},
 ): Promise<void> {
   const filtros = opciones.filtros ?? [];
   await db.batch([

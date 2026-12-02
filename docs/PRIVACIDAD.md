@@ -5,7 +5,7 @@ Concursos PY es un servicio independiente y no oficial que difunde los concursos
 ## Qué datos guarda el bot
 
 - El identificador numérico del chat de Telegram, para poder enviar los avisos.
-- Los filtros elegidos (palabras o instituciones).
+- Las instituciones elegidas.
 - Los concursos que la persona decidió seguir.
 - La fecha de suscripción y si los avisos están pausados.
 
