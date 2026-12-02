@@ -22,6 +22,7 @@ const FUENTE = {
 const LICENCIA = {
   nombre: 'CC BY 4.0',
   url: 'https://creativecommons.org/licenses/by/4.0/deed.es',
+  alcance: 'Recopilación y formato de Concursos PY. Los concursos son información pública del Ministerio de Economía y Finanzas.',
   atribucion: 'Fuente Paraguay Concursa, Ministerio de Economía y Finanzas',
 } as const;
 

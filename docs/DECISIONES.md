@@ -6,6 +6,8 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D35 | Licencia de los datos | Se aclara que los concursos son información pública del MEF y que CC BY 4.0 cubre la recopilación y el formato de este proyecto | Precisión: el proyecto no es dueño de la información pública |
+| D34 | Encuadramiento | Los concursos que el portal publica con el nombre "ENCUADRAMIENTO" se avisan igual que el resto, sin aclaración extra | Decisión del mantenedor (02/12/2026) |
 | D33 | Formato de los avisos | Cada dato con su etiqueta y dos puntos (Institución, Tipo, Vacancias, Inicio y Cierre de postulación, Estado, ID), en bloques separados por líneas en blanco. El código del concurso se separa del cargo. Las etiquetas se editan en Pages CMS | Pedido del mantenedor: avisos más ordenados. Excepción pedida a la regla de evitar dos puntos |
 | D32 | Logo | Por ahora sin logo: la web muestra solo el nombre. Si más adelante se suma uno, se sube desde Pages CMS. Reemplaza a D6 | Decisión del mantenedor (02/12/2026) |
 | D31 | Textos del bot en Pages CMS | Los textos del bot pasan de `src/textos.ts` a `src/textos.json`, editables con Pages CMS. Antes de cada publicación, `wrangler` corre `scripts/validar-textos.mjs` y, si hay un texto vacío, una etiqueta sin cerrar o un campo de más o de menos, no publica. Completa a D26 | Pedido del mantenedor: editar todo el bot sin código. Pages CMS guarda directo en `main`, sin pasar por la revisión de GitHub |

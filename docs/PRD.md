@@ -12,7 +12,7 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
 
 ### 2.1 Canal de Telegram (público)
 - Publica cada concurso nuevo en etapa de postulación, del más viejo al más nuevo.
-- Cada mensaje lleva: cargo, institución, tipo de concurso, vacancias, fechas de postulación, estado, ID y fuente (ver D27).
+- Cada mensaje lleva, con etiquetas y en bloques: cargo, código, institución, tipo de concurso, vacancias, inicio y cierre de postulación, estado, ID y fuente (ver D27 y D33).
 - Botones "Ver en Paraguay Concursa" y "Seguir en el bot" (enlace profundo al bot que activa el seguimiento de ese concurso).
 - El canal tiene un grupo de conversación vinculado (función nativa de Telegram) para comentar cada aviso. El bot no modera ni responde en grupos.
 
@@ -29,10 +29,10 @@ Fuente única: el portal público **Paraguay Concursa**, a cargo del **Ministeri
 ### 2.3 Web y datos abiertos (GitHub Pages)
 - Una sola página, sobria, sin texto de relleno: buscador y tabla de concursos (cargo, institución, cierre de postulación, estado, enlace oficial), botones al canal y al bot, enlaces de descarga CSV y JSON, aviso de independencia y licencia de los datos.
 - Lee los datos de la API pública del Worker (§2.4). Funciona en el celular.
-- Logo: el de Paraguay Concursa, junto al nombre "Concursos PY" y la aclaración "Servicio independiente, no oficial" (decisión del mantenedor, ver D6).
+- Sin logo por ahora: el nombre "Concursos PY" con la aclaración "Servicio independiente, no oficial" (D32). Textos editables con Pages CMS (D29). Listado por páginas (D30).
 
 ### 2.4 API pública de datos abiertos (Worker)
-- `GET /api/concursos.json` y `GET /api/concursos.csv`, con filtro opcional `?etapa=ps|ev|fn` y `?limite=`. Incluyen fuente, licencia (CC BY 4.0 citando la fuente) y aviso.
+- `GET /api/concursos.json` y `GET /api/concursos.csv`, con filtro opcional `?etapa=ps|ev|fn` y `?limite=`. Incluyen fuente, licencia de la recopilación (CC BY 4.0 citando la fuente) y aviso.
 - `GET /api/estado`: hora de la última lectura y cantidad de concursos.
 - CORS abierto, caché de 5 minutos.
 
