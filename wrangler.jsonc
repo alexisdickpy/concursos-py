@@ -3,6 +3,9 @@
   "name": "concursos-py",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
+  // Dirección pública en workers.dev; sin direcciones de vista previa por versión.
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": {
     // Lectura del portal cada 30 minutos y despacho de la cola cada minuto.
