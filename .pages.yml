@@ -270,6 +270,38 @@ content:
         label: 'Avisos · Título de novedad'
         type: string
         required: true
+      - name: etiquetaCodigo
+        label: 'Avisos · Etiqueta Código'
+        type: string
+        required: true
+      - name: etiquetaInstitucion
+        label: 'Avisos · Etiqueta Institución'
+        type: string
+        required: true
+      - name: etiquetaTipo
+        label: 'Avisos · Etiqueta Tipo'
+        type: string
+        required: true
+      - name: etiquetaVacancias
+        label: 'Avisos · Etiqueta Vacancias'
+        type: string
+        required: true
+      - name: etiquetaInicio
+        label: 'Avisos · Etiqueta Inicio de postulación'
+        type: string
+        required: true
+      - name: etiquetaCierre
+        label: 'Avisos · Etiqueta Cierre de postulación'
+        type: string
+        required: true
+      - name: etiquetaEstado
+        label: 'Avisos · Etiqueta Estado'
+        type: string
+        required: true
+      - name: etiquetaId
+        label: 'Avisos · Etiqueta ID'
+        type: string
+        required: true
       - name: botonVerEnPortal
         label: 'Avisos · Botón Ver en el portal'
         type: string

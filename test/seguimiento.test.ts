@@ -38,7 +38,7 @@ describe('encolarCambios', () => {
     expect(filas).toHaveLength(1);
     expect(filas[0]).toMatchObject({ chat_id: '10', concurso_id: 3 });
     expect(filas[0]?.texto).toContain('Prórroga de un concurso que seguís');
-    expect(filas[0]?.texto).toContain('Inicio de postulación antes sin dato');
+    expect(filas[0]?.texto).toContain('Inicio de postulación: antes sin dato');
   });
 
   it('no hace nada sin cambios o sin seguidores', async () => {

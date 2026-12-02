@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enlaceSeguir, escapar, fechaLegible, mensajeCambios, mensajeConcurso } from '../src/format';
+import { enlaceSeguir, escapar, fechaLegible, mensajeCambios, mensajeConcurso, separarCodigo } from '../src/format';
 import { concurso } from './helpers/datos';
 
 describe('escapar', () => {
@@ -21,11 +21,11 @@ describe('mensajeConcurso', () => {
   it('incluye los datos, la fuente y el aviso de independencia, escapados', () => {
     const { texto } = mensajeConcurso(c, 'canal', 'ConcursosPYBot');
     expect(texto).toContain('<b>JEFE &lt;DE&gt; ÁREA &amp; CO</b>');
-    expect(texto).toContain('MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)');
-    expect(texto).toContain('Vacancias 2');
-    expect(texto).toContain('Postulación del 01/12/2026 08:00 al 07/12/2026 16:00');
-    expect(texto).toContain('Estado En Postulación · Ad-Referéndum');
-    expect(texto).toContain('ID 42');
+    expect(texto).toContain('Institución: MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)');
+    expect(texto).toContain('Vacancias: 2');
+    expect(texto).toContain('Inicio de postulación: 01/12/2026 08:00\nCierre de postulación: 07/12/2026 16:00');
+    expect(texto).toContain('Estado: En Postulación · Ad-Referéndum');
+    expect(texto).toContain('ID: 42');
     expect(texto).toContain(`Fuente <a href="${c.url}">Paraguay Concursa</a> (MEF).`);
     expect(texto).not.toContain('Servicio independiente');
   });
@@ -65,7 +65,7 @@ describe('mensajeCambios', () => {
       { concurso: c, campo: 'fin_postulacion', antes: '2026-12-07T16:00:00-03:00', despues: '2026-12-10T16:00:00-03:00' },
     ]);
     expect(texto).toContain('Prórroga de un concurso que seguís');
-    expect(texto).toContain('Fin de postulación antes 07/12/2026 16:00, ahora <b>10/12/2026 16:00</b>');
+    expect(texto).toContain('Cierre de postulación: antes 07/12/2026 16:00, ahora <b>10/12/2026 16:00</b>');
     expect(botones?.[1]).toEqual([{ text: 'Dejar de seguir', callback_data: 'dejar:5' }]);
   });
 
@@ -73,6 +73,17 @@ describe('mensajeCambios', () => {
     const c = concurso(5, { estado: 'En Evaluación' });
     const { texto } = mensajeCambios(c, [{ concurso: c, campo: 'estado', antes: 'En Postulación', despues: 'En Evaluación' }]);
     expect(texto).toContain('Novedad de un concurso que seguís');
-    expect(texto).toContain('Estado antes En Postulación, ahora <b>En Evaluación</b>');
+    expect(texto).toContain('Estado: antes En Postulación, ahora <b>En Evaluación</b>');
+  });
+});
+
+describe('separarCodigo', () => {
+  it('separa el código del final del título', () => {
+    expect(separarCodigo('ASISTENTE DE COMUNICACIÓN - 848NA_CPIEP_MTESS-SINAFOCAL')).toEqual({
+      cargo: 'ASISTENTE DE COMUNICACIÓN',
+      codigo: '848NA_CPIEP_MTESS-SINAFOCAL',
+    });
+    expect(separarCodigo('JEFE DE ÁREA - ADMINISTRACIÓN')).toEqual({ cargo: 'JEFE DE ÁREA - ADMINISTRACIÓN', codigo: null });
+    expect(separarCodigo('ENCUADRAMIENTO')).toEqual({ cargo: 'ENCUADRAMIENTO', codigo: null });
   });
 });
