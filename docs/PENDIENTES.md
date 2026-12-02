@@ -18,7 +18,7 @@ Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y 
 7. En el canal, **Administradores → Agregar administrador**, buscá tu bot y dale el permiso **Publicar mensajes**.
 8. En GitHub, editá `wrangler.jsonc` y en `"TELEGRAM_CHANNEL": ""` poné el usuario del canal, por ejemplo `"TELEGRAM_CHANNEL": "@ConcursosPY"`. (O pasale al agente el usuario del canal y del bot, que no son secretos.)
 
-## 2. Cloudflare (issue #14)
+## 2. Cloudflare (issue #14) · hecho
 
 1. Creá una cuenta gratuita en https://dash.cloudflare.com.
 2. Menú **Storage & Databases → D1 → Create database**. Nombre `concursos-py`. Copiá el **Database ID**.
@@ -38,7 +38,7 @@ Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y 
 9. Otra vez **Run workflow**, ahora con `sync`. Tiene que terminar en verde con `"inicial":true` y `"leidos"` mayor a cero. Es la primera lectura real del portal (los agentes no pudieron probarla porque su entorno no tiene salida a ese sitio).
 10. Escribile `/start` a tu bot en Telegram. Tiene que responder la bienvenida.
 
-## 3. GitHub Pages y lanzamiento (issue #15)
+## 3. GitHub Pages y lanzamiento (issue #15) · hecho
 
 1. En GitHub, **Settings → Pages → Source: GitHub Actions**.
 2. Listo: la dirección del Worker ya está en `web/config.js`. El logo y los textos se cambian con Pages CMS (ver `docs/CAMBIAR-WEB.md`).

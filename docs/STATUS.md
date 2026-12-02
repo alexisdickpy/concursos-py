@@ -14,11 +14,11 @@
 - F3-02 lista: web en `web/` (enlaces en `web/config.js`) y workflow `pages.yml`, que publica solo cuando Pages esté activo.
 - F3-03 lista: README final, `SECURITY.md` y `docs/PRIVACIDAD.md`.
 - F4-01 lista: guía en `docs/PENDIENTES.md`, flujo `Administrar` en Actions y prueba local con `wrangler dev` y `DRY_RUN`. Corregido `src/index.ts`, que exportaba constantes que Cloudflare rechaza.
-- Todo lo autónomo está terminado. #13 (Telegram) hecho por el mantenedor. Faltan #14 y #15.
+- Servicio en línea. #13, #14 y #15 hechos por el mantenedor: Worker y base en Cloudflare, web en GitHub Pages y canal estrenado.
 
 ## Siguiente
 
-Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los enlaces finales, actualizar README y `web/config.js`.
+Nada pendiente. Mejoras nuevas, solo a pedido del mantenedor.
 
 ## Issues
 
@@ -46,6 +46,7 @@ Pasos del mantenedor en `docs/PENDIENTES.md` (#13, #14, #15). Después, con los 
 
 ## Registro
 
+- 02/12/2026 · Lanzamiento: canal estrenado con los concursos abiertos y enlaces en el README.
 - 02/12/2026 · Sin logo por ahora (D32). Falta: estrenar el canal y compartir los enlaces.
 - 02/12/2026 · Textos del bot editables con Pages CMS, con revisión antes de publicar (D31).
 - 02/12/2026 · Web editable con Pages CMS (D29) y listado por páginas de 20 (D30). Falta: estrenar el canal y decidir el logo (se sube desde Pages CMS).

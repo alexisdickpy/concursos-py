@@ -22,7 +22,12 @@ Concursos PY revisa periódicamente el portal público [Paraguay Concursa](https
   El botón **Seguir este concurso** avisa las prórrogas y los cambios de estado de ese concurso.
 - **Web y datos abiertos.** Listado consultable y descargas en CSV y JSON.
 
-Los enlaces al canal, al bot y a la web se publican aquí cuando el servicio esté en línea.
+## Enlaces
+
+- Canal: [t.me/ConcursosPY](https://t.me/ConcursosPY)
+- Bot: [t.me/ConcursosPYBot](https://t.me/ConcursosPYBot)
+- Web: [concursospy.github.io/concursos-py](https://concursospy.github.io/concursos-py/)
+- API: [concursos-py.alexis-dick7.workers.dev/api/concursos.json](https://concursos-py.alexis-dick7.workers.dev/api/concursos.json)
 
 ## Datos abiertos
 
