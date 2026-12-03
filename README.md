@@ -26,7 +26,7 @@ Concursos PY revisa periódicamente el portal público [Paraguay Concursa](https
 
 - Canal: [t.me/ConcursosPY](https://t.me/ConcursosPY)
 - Bot: [t.me/ConcursosPYBot](https://t.me/ConcursosPYBot)
-- Web: [concursospy.github.io/concursos-py](https://concursospy.github.io/concursos-py/)
+- Web: [alexisdickpy.github.io/concursospy](https://alexisdickpy.github.io/concursospy/)
 - API: [concursos-py.alexis-dick7.workers.dev/api/concursos.json](https://concursos-py.alexis-dick7.workers.dev/api/concursos.json)
 
 ## Datos abiertos
