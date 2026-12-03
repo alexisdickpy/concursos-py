@@ -46,6 +46,7 @@ Nada pendiente. Mejoras nuevas, solo a pedido del mantenedor.
 
 ## Registro
 
+- 03/12/2026 · Mudanza terminada: Cloudflare, Pages CMS y Administrar funcionan desde `alexisdickpy/concursospy`. Ramas viejas borradas y borrado automático de ramas activo. Nada pendiente.
 - 03/12/2026 · Cloudflare reconectado a `alexisdickpy/concursospy`.
 - 03/12/2026 · Repositorio en `alexisdickpy/concursospy` (D36). Enlaces actualizados. Falta: reconectar Cloudflare y Pages CMS y borrar las ramas viejas.
 - 02/12/2026 · Revisión de la imagen pública: documentos al día, licencia de los datos aclarada (D35), Encuadramiento sin cambios (D34) y ramas viejas borradas.
