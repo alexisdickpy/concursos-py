@@ -24,7 +24,9 @@ Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y 
 2. Menú **Storage & Databases → D1 → Create database**. Nombre `concursos-py`. Copiá el **Database ID**.
 3. Hecho: el ID de la base ya está en `wrangler.jsonc`.
 4. Menú **Workers & Pages → Create → Import a repository**. Conectá GitHub y elegí `concursos-py`.
+   - **Build command**: vacío.
    - **Deploy command**: `npx wrangler d1 migrations apply concursos-py --remote && npx wrangler deploy`
+   - **Enable Preview builds**: desmarcado.
    - Tocá **Deploy**. Cada cambio en `main` se publicará solo.
 5. Abrí el Worker `concursos-py` → **Settings → Variables and Secrets → Add**, tipo **Secret**, y cargá tres secretos.
    - `TELEGRAM_BOT_TOKEN` con el token del paso 1.3.
