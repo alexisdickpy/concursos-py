@@ -46,6 +46,7 @@ Nada pendiente. Mejoras nuevas, solo a pedido del mantenedor.
 
 ## Registro
 
+- 03/12/2026 · Web en `concursospy.alexisdick.com` (D37). Después del cambio, correr Administrar → webhook para actualizar la descripción del bot.
 - 03/12/2026 · Enlace a la web en la bienvenida, la ayuda y la descripción del bot.
 - 03/12/2026 · Mudanza terminada: Cloudflare, Pages CMS y Administrar funcionan desde `alexisdickpy/concursospy`. Ramas viejas borradas y borrado automático de ramas activo. Nada pendiente.
 - 03/12/2026 · Cloudflare reconectado a `alexisdickpy/concursospy`.
