@@ -6,6 +6,7 @@ Prevalecen sobre el resto de los documentos. Las nuevas van arriba.
 
 | # | Tema | Decisión | Motivo |
 |---|---|---|---|
+| D36 | Repositorio | El repositorio vuelve a la cuenta personal del mantenedor y se llama `alexisdickpy/concursospy`. La web queda en `https://alexisdickpy.github.io/concursospy/`. El Worker y la base D1 conservan el nombre `concursos-py`. Reemplaza a D28 | Decisión del mantenedor: proyecto asociado a su cuenta, con dirección corta |
 | D35 | Licencia de los datos | Se aclara que los concursos son información pública del MEF y que CC BY 4.0 cubre la recopilación y el formato de este proyecto | Precisión: el proyecto no es dueño de la información pública |
 | D34 | Encuadramiento | Los concursos que el portal publica con el nombre "ENCUADRAMIENTO" se avisan igual que el resto, sin aclaración extra | Decisión del mantenedor (02/12/2026) |
 | D33 | Formato de los avisos | Cada dato con su etiqueta y dos puntos (Institución, Tipo, Vacancias, Inicio y Cierre de postulación, Estado, ID), en bloques separados por líneas en blanco. El código del concurso se separa del cargo. Las etiquetas se editan en Pages CMS | Pedido del mantenedor: avisos más ordenados. Excepción pedida a la regla de evitar dos puntos |

@@ -42,7 +42,7 @@ Bot `@ConcursosPYBot` y canal `@ConcursosPY`, ya cargados en `wrangler.jsonc` y 
 
 1. En GitHub, **Settings → Pages → Source: GitHub Actions**.
 2. Listo: la dirección del Worker ya está en `web/config.js`. El logo y los textos se cambian con Pages CMS (ver `docs/CAMBIAR-WEB.md`).
-3. **Actions → Publicar web → Run workflow**. La web queda en `https://concursospy.github.io/concursos-py/`.
+3. **Actions → Publicar web → Run workflow**. La web queda en `https://alexisdickpy.github.io/concursospy/`.
 4. **Actions → Administrar → Run workflow** con `publicar-abiertos`. Publica en el canal los concursos abiertos, de a 15 por minuto. Solo se puede hacer una vez.
 5. Compartí los enlaces del canal, del bot y de la web. Pedile al agente que los agregue al README.
 

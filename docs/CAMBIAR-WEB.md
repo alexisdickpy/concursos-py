@@ -5,8 +5,8 @@ Los textos de la web y el logo están en [`web/contenido.json`](../web/contenido
 ## Primera vez
 
 1. Entrá a https://app.pagescms.org y tocá **Sign in with GitHub**.
-2. Autorizá el acceso y elegí la organización `concursospy`, con acceso al repositorio `concursos-py`.
-3. Abrí el repositorio `concursospy/concursos-py`, rama `main`.
+2. Autorizá el acceso a tu cuenta `alexisdickpy`, con acceso al repositorio `concursospy`.
+3. Abrí el repositorio `alexisdickpy/concursospy`, rama `main`.
 
 ## Cada vez
 

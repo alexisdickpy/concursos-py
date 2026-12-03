@@ -9,7 +9,7 @@
 
 export const PORTAL_URL = 'https://paraguayconcursa.mef.gov.py';
 export const USER_AGENT =
-  'ConcursosPY/1.0 (+https://github.com/concursospy/concursos-py; servicio independiente de alertas)';
+  'ConcursosPY/1.0 (+https://github.com/alexisdickpy/concursospy; servicio independiente de alertas)';
 
 export const ETAPAS = ['ps', 'ev', 'fn'] as const;
 export type Etapa = (typeof ETAPAS)[number];

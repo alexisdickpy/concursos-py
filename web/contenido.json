@@ -13,7 +13,7 @@
   "aviso_legal": [
     "Concursos PY es un servicio independiente y no oficial. La información proviene del portal público Paraguay Concursa del Ministerio de Economía y Finanzas. Ante cualquier diferencia, vale lo publicado en el portal oficial. El nombre Paraguay Concursa pertenece a sus titulares y se usa solo para identificar la fuente.",
     "Esta página no usa cookies ni rastreadores. El bot guarda solo el identificador de chat de Telegram, las instituciones elegidas y los concursos seguidos. Con /baja se borra todo.",
-    "Código abierto en [GitHub](https://github.com/concursospy/concursos-py) bajo licencia MIT."
+    "Código abierto en [GitHub](https://github.com/alexisdickpy/concursospy) bajo licencia MIT."
   ],
   "logo": "",
   "logo_descripcion": "Logo de Concursos PY"
